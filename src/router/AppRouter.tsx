@@ -1,0 +1,55 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import AppLayout from "../components/layout/AppLayout";
+import AuthLayout from "../components/layout/AuthLayout";
+
+import ActivitiesPage from "../pages/activities/ActivitiesPage";
+// @ts-ignore
+import LoginPage from "../pages/auth/LoginPage";
+// @ts-ignore
+import RegisterPage from "../pages/auth/RegisterPage";
+// @ts-ignore
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+// @ts-ignore
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+// @ts-ignore
+import NotFound from "../pages/NotFound";
+
+import { useAuth } from "../context/AuthContext";
+import {JSX} from "react";
+
+function ProtectedRoute({ children }: { children: JSX.Element }) {
+    const { isAuthenticated } = useAuth();
+
+    // if (!isAuthenticated) return <Navigate to="/auth/login" replace />;
+
+    return children;
+}
+
+export default function AppRouter() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/auth" element={<AuthLayout />}>
+                    <Route path="login" element={<LoginPage />} />
+                    <Route path="register" element={<RegisterPage />} />
+                    <Route path="forgot" element={<ForgotPasswordPage />} />
+                    <Route path="reset" element={<ResetPasswordPage />} />
+                </Route>
+
+                <Route
+                    path="/"
+                    element={
+                        <ProtectedRoute>
+                            <AppLayout />
+                        </ProtectedRoute>
+                    }
+                >
+                    <Route path="activities/:accountId/" element={<ActivitiesPage />} />
+                    <Route path="" element={<Navigate to="/activities/1" replace />} />
+                </Route>
+
+                <Route path="*" element={<NotFound />} />
+            </Routes>
+        </BrowserRouter>
+    );
+}

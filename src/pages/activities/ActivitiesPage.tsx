@@ -1,0 +1,107 @@
+import { useEffect, useMemo, useState } from "react";
+import { useParams } from "react-router-dom";
+import { activitiesApi, Activity, ApiList } from "../../api/resources/activities.api";
+import type { NormalizedApiError } from "../../api/http";
+import ActivityForm from "./ActivityForm";
+
+function normalizeList<T>(input: ApiList<T>): T[] {
+    if (Array.isArray(input)) return input;
+    if (input && Array.isArray((input as any).data)) return (input as any).data;
+    return [];
+}
+
+export default function ActivitiesPage() {
+    const { accountId } = useParams<{ accountId: string }>();
+    const [items, setItems] = useState<ApiList<Activity>>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string>("");
+
+    const normalized = useMemo(() => normalizeList(items), [items]);
+
+    // @ts-ignore
+    async function load() {
+        if (!accountId) return;
+        setLoading(true);
+        setError("");
+        try {
+            const data = await activitiesApi.listByAccount(accountId);
+            setItems(data.data.activities);
+            console.log("activities", data.data.activities);
+        } catch (e) {
+            const err = e as NormalizedApiError;
+            setError(err?.normalizedMessage || "Failed to load activities");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        load();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [accountId]);
+
+    return (
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl font-semibold text-slate-900">Activities</h1>
+                <p className="text-slate-600 text-sm">
+                    Account ID: <span className="font-medium">{accountId}</span>
+                </p>
+            </div>
+
+            <div className="bg-white border rounded-xl p-4">
+                <h2 className="font-semibold mb-3">Add Activity</h2>
+                {accountId ? <ActivityForm accountId={accountId} onCreated={load} /> : null}
+            </div>
+
+            <div className="bg-white border rounded-xl overflow-hidden">
+                <div className="px-4 py-3 border-b flex items-center justify-between">
+                    <h2 className="font-semibold">All Activities</h2>
+                    <button
+                        onClick={load}
+                        className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+                {error ? (
+                    <div className="p-4 text-sm text-red-600">{error}</div>
+                ) : loading ? (
+                    <div className="p-4 text-sm text-slate-600">Loading…</div>
+                ) : normalized.length === 0 ? (
+                    <div className="p-4 text-sm text-slate-600">No activities yet.</div>
+                ) : (
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full text-sm">
+                            <thead className="bg-slate-50 text-slate-700">
+                            <tr className="text-left">
+                                <th className="px-4 py-3">ID</th>
+                                <th className="px-4 py-3">Amount</th>
+                                <th className="px-4 py-3">Category</th>
+                                <th className="px-4 py-3">Vendor</th>
+                                <th className="px-4 py-3">Note</th>
+                                <th className="px-4 py-3">Created</th>
+                            </tr>
+                            </thead>
+                            <tbody className="divide-y">
+                            {normalized.map((a) => (
+                                <tr key={a.id} className="text-slate-800">
+                                    <td className="px-4 py-3">{a.id}</td>
+                                    <td className="px-4 py-3">{a.amount}</td>
+                                    <td className="px-4 py-3">{a.category_id ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.vendor_id ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.note ?? ""}</td>
+                                    <td className="px-4 py-3">
+                                        {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}
+                                    </td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
