@@ -26,7 +26,6 @@ export default function ActivitiesPage() {
         try {
             const data = await activitiesApi.listByAccount(accountId);
             setItems(data.data.activities);
-            console.log("activities", data.data.activities);
         } catch (e) {
             const err = e as NormalizedApiError;
             setError(err?.normalizedMessage || "Failed to load activities");
@@ -76,7 +75,7 @@ export default function ActivitiesPage() {
                         <table className="min-w-full text-sm">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
-                                <th className="px-4 py-3">ID</th>
+                                <th className="px-4 py-3">#</th>
                                 <th className="px-4 py-3">Amount</th>
                                 <th className="px-4 py-3">Category</th>
                                 <th className="px-4 py-3">Vendor</th>
@@ -85,12 +84,12 @@ export default function ActivitiesPage() {
                             </tr>
                             </thead>
                             <tbody className="divide-y">
-                            {normalized.map((a) => (
+                            {normalized.map((a, i) => (
                                 <tr key={a.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{a.id}</td>
+                                    <td className="px-4 py-3">{i+1}</td>
                                     <td className="px-4 py-3">{a.amount}</td>
-                                    <td className="px-4 py-3">{a.category_id ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.vendor_id ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.category ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.vendor ?? "-"}</td>
                                     <td className="px-4 py-3">{a.note ?? ""}</td>
                                     <td className="px-4 py-3">
                                         {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}

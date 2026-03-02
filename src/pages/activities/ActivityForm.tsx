@@ -8,14 +8,47 @@ type Props = {
 };
 
 type FormState = {
+    user_id: number,
     amount: string;
     category_id: string;
     vendor_id: string;
     note: string;
 };
 
+type Category = {
+    id: number;
+    title: string;
+}
+
+type Vendor = {
+    id: number;
+    name: string;
+}
+
+const tempCategories: [Category] = [
+    {id: 1, title: "Groceries"},
+    {id: 2, title: "Outings"},
+    {id: 3, title: "Donations"},
+    {id: 4, title: "Gifts"},
+    {id: 5, title: "Auto Gas"},
+    {id: 6, title: "Ordered Meals"},
+];
+
+const tempVendors: [Vendor] = [
+    {id: 1, name: "Food Basics"},
+    {id: 2, name: "Walmart"},
+    {id: 3, name: "Costco"},
+    {id: 4, name: "Starbucks"},
+    {id: 5, name: "St. Mina"},
+    {id: 6, name: "Tim Hortons"},
+    {id: 7, name: "Centex"},
+    {id: 8, name: "Petro Canada"},
+    {id: 9, name: "Esso"},
+];
+
 export default function ActivityForm({ accountId, onCreated }: Props) {
     const [form, setForm] = useState<FormState>({
+        user_id: 0,
         amount: "",
         category_id: "",
         vendor_id: "",
@@ -47,6 +80,7 @@ export default function ActivityForm({ accountId, onCreated }: Props) {
         }
 
         const payload: ActivityCreatePayload = {
+            user_id: 2,
             amount: amountNum,
             category_id: form.category_id ? Number(form.category_id) : null,
             vendor_id: form.vendor_id ? Number(form.vendor_id) : null,
@@ -81,27 +115,23 @@ export default function ActivityForm({ accountId, onCreated }: Props) {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Category ID</label>
-                <input
-                    name="category_id"
-                    value={form.category_id}
-                    onChange={onChange}
-                    type="number"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
-                    placeholder="(optional)"
-                />
+                <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
+                <select name="category_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.category_id} onChange={onChange}>
+                    <option value="">Select Category</option>
+                    {tempCategories.map((c) => (
+                        <option key={c.id} value={c.id}>{c.title}</option>
+                    ))}
+                </select>
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Vendor ID</label>
-                <input
-                    name="vendor_id"
-                    value={form.vendor_id}
-                    onChange={onChange}
-                    type="number"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
-                    placeholder="(optional)"
-                />
+                <label className="block text-xs font-medium text-slate-700 mb-1">Vendor</label>
+                <select name="vendor_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.vendor_id} onChange={onChange}>
+                    <option value="">Select Vendor</option>
+                    {tempVendors.map((v) => (
+                        <option key={v.id} value={v.id}>{v.name}</option>
+                    ))}
+                </select>
             </div>
 
             <div className="md:col-span-4">

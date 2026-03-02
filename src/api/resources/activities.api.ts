@@ -13,6 +13,7 @@ export type Activity = {
 
 export type ActivityCreatePayload = {
     amount: number;
+    user_id: number;
     category_id: number | null;
     vendor_id: number | null;
     note: string | null;
@@ -29,7 +30,7 @@ export const activitiesApi = {
 
     // @ts-ignore
     async create(accountId: string | number, payload: ActivityCreatePayload): Promise<Activity> {
-        const { data } = await http.post(`/api/accounts/${accountId}/activities`, payload);
+        const { data } = await http.post(`/api/activities`, payload);
         return data;
     },
 
