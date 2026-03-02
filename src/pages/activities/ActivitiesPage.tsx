@@ -86,13 +86,20 @@ export default function ActivitiesPage() {
                             <tbody className="divide-y">
                             {normalized.map((a, i) => (
                                 <tr key={a.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{i+1}</td>
+                                    <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">{a.amount}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.vendor ?? "-"}</td>
                                     <td className="px-4 py-3">{a.note ?? ""}</td>
                                     <td className="px-4 py-3">
-                                        {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}
+                                        {a.created_at
+                                            ? new Date(a.created_at).toLocaleString("en-CA", {
+                                                timeZone: "America/Toronto",
+                                                year: "numeric",
+                                                month: "short",
+                                                day: "2-digit",
+                                            })
+                                            : "-"}
                                     </td>
                                 </tr>
                             ))}
