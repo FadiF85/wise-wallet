@@ -4,21 +4,28 @@ import { activitiesApi, Activity, ApiList } from "../../api/resources/activities
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import ActivityForm from "./ActivityForm";
-import {TrashIcon} from "@heroicons/react/16/solid";
+import { TrashIcon } from "@heroicons/react/16/solid";
 
 export default function ActivitiesPage() {
+    // Get account id from route params
     const { accountId } = useParams<{ accountId: string }>();
+
+    // Store raw API items, loading state, and error
     const [items, setItems] = useState<ApiList<Activity>>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
 
+    // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
 
+    // Fetch activities for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
+
         setLoading(true);
         setError("");
+
         try {
             const data = await activitiesApi.listByAccount(accountId);
             setItems(data.data.activities);
@@ -30,6 +37,7 @@ export default function ActivitiesPage() {
         }
     }
 
+    // Load activities when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -46,12 +54,14 @@ export default function ActivitiesPage() {
 
             <div className="bg-white border rounded-xl p-4">
                 <h2 className="font-semibold mb-3">Add Activity</h2>
+                {/* When a new activity is created, reload the list */}
                 {accountId ? <ActivityForm accountId={accountId} onCreated={load} /> : null}
             </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
                     <h2 className="font-semibold">All Activities</h2>
+                    {/* Manual reload */}
                     <button
                         onClick={load}
                         className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50"
@@ -60,6 +70,7 @@ export default function ActivitiesPage() {
                     </button>
                 </div>
 
+                {/* Render error, loading, empty, or table */}
                 {error ? (
                     <div className="p-4 text-sm text-red-600">{error}</div>
                 ) : loading ? (
@@ -98,6 +109,7 @@ export default function ActivitiesPage() {
                                             })
                                             : "-"}
                                     </td>
+                                    {/* Delete action placeholder */}
                                     <td className="text-center px-4">
                                         <TrashIcon className="size-4 text-red-500 cursor-pointer" />
                                     </td>
