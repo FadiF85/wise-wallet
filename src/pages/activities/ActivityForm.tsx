@@ -44,6 +44,8 @@ const tempVendors: [Vendor] = [
     {id: 7, name: "Centex"},
     {id: 8, name: "Petro Canada"},
     {id: 9, name: "Esso"},
+    {id: 10, name: "Uber Eats"},
+    {id: 11, name: "Doordash"}
 ];
 
 export default function ActivityForm({ accountId, onCreated }: Props) {

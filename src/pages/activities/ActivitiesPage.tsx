@@ -1,14 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { activitiesApi, Activity, ApiList } from "../../api/resources/activities.api";
+import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import ActivityForm from "./ActivityForm";
-
-function normalizeList<T>(input: ApiList<T>): T[] {
-    if (Array.isArray(input)) return input;
-    if (input && Array.isArray((input as any).data)) return (input as any).data;
-    return [];
-}
+import {TrashIcon} from "@heroicons/react/16/solid";
 
 export default function ActivitiesPage() {
     const { accountId } = useParams<{ accountId: string }>();
@@ -81,6 +77,7 @@ export default function ActivitiesPage() {
                                 <th className="px-4 py-3">Vendor</th>
                                 <th className="px-4 py-3">Note</th>
                                 <th className="px-4 py-3">Created</th>
+                                <th className="px-4 py-3">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
@@ -100,6 +97,9 @@ export default function ActivitiesPage() {
                                                 day: "2-digit",
                                             })
                                             : "-"}
+                                    </td>
+                                    <td className="text-center px-4">
+                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" />
                                     </td>
                                 </tr>
                             ))}
