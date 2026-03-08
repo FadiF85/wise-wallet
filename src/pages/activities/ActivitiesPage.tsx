@@ -5,7 +5,7 @@ import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import ActivityForm from "./ActivityForm";
 import { Popup } from "../../components/Popup";
-import { TrashIcon } from "@heroicons/react/16/solid";
+import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 
 export default function ActivitiesPage() {
     // Get account id from route params
@@ -17,6 +17,8 @@ export default function ActivitiesPage() {
     const [error, setError] = useState<string>("");
     // Popup related variables
     const [isActivityPopupOpen, setIsActivityPopupOpen] = useState(false);
+    // Actions related
+    const [selectedActivity, setSelectedActivity] = useState<Activity>();
 
     // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
@@ -55,6 +57,14 @@ export default function ActivitiesPage() {
         load();
     }
 
+    function editActivityPopup(activity: Activity) {
+        setIsActivityPopupOpen(true);
+        setSelectedActivity(activity);
+        console.log(activity);
+    }
+
+    // @ts-ignore
+    // @ts-ignore
     return (
         <div>
             <div className="flex justify-between items-start mb-6">
@@ -71,7 +81,7 @@ export default function ActivitiesPage() {
             </div>
 
             <Popup open={isActivityPopupOpen} onClose={closeActivityPopup} title="Add Activity">
-                <ActivityForm accountId={accountId} onCreated={closeActivityPopup} />
+                <ActivityForm accountId={accountId} onCreated={closeActivityPopup} activity={selectedActivity} />
             </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">
@@ -126,7 +136,8 @@ export default function ActivitiesPage() {
                                             : "-"}
                                     </td>
                                     {/* Delete action placeholder */}
-                                    <td className="text-center px-4">
+                                    <td className="text-center px-4 pt-3 flex gap-3 items-center">
+                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editActivityPopup(a)} />
                                         <TrashIcon className="size-4 text-red-500 cursor-pointer" />
                                     </td>
                                 </tr>

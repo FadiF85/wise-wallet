@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { activitiesApi, ActivityCreatePayload } from "../../api/resources/activities.api";
+import {useEffect, useState} from "react";
+import {activitiesApi, Activity, ActivityCreatePayload} from "../../api/resources/activities.api";
 import type { NormalizedApiError } from "../../api/http";
 
 type Props = {
     accountId: string;
     onCreated?: () => void;
+    activity?: Activity;
 };
 
 type FormState = {
@@ -48,7 +49,7 @@ const tempVendors: [Vendor] = [
     {id: 11, name: "Doordash"}
 ];
 
-export default function ActivityForm({ accountId, onCreated }: Props) {
+export default function ActivityForm({ accountId, onCreated, activity }: Props) {
     const [form, setForm] = useState<FormState>({
         user_id: 0,
         amount: "",
@@ -59,6 +60,21 @@ export default function ActivityForm({ accountId, onCreated }: Props) {
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
+
+    // Load activities when accountId changes
+    useEffect(() => {
+        if (activity) {
+            const activityFields: FormState = {
+                user_id: activity.user_id,
+                amount: activity.amount.toString(),
+                category_id: activity.category_id.toString(),
+                vendor_id: activity.vendor_id.toString(),
+                note: activity.note
+            }
+            setForm((p) => ({...activityFields}));
+            console.log("activity", activity);
+        }
+    }, []);
 
     function onChange(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
