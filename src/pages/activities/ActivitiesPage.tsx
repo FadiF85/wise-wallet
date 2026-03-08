@@ -4,6 +4,7 @@ import { activitiesApi, Activity, ApiList } from "../../api/resources/activities
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import ActivityForm from "./ActivityForm";
+import { Popup } from "../../components/Popup";
 import { TrashIcon } from "@heroicons/react/16/solid";
 
 export default function ActivitiesPage() {
@@ -14,6 +15,8 @@ export default function ActivitiesPage() {
     const [items, setItems] = useState<ApiList<Activity>>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
+    // Popup related variables
+    const [isActivityPopupOpen, setIsActivityPopupOpen] = useState(false);
 
     // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
@@ -43,20 +46,33 @@ export default function ActivitiesPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [accountId]);
 
+    function openActivityPopup() {
+        setIsActivityPopupOpen(true);
+    }
+
+    function closeActivityPopup() {
+        setIsActivityPopupOpen(false);
+        load();
+    }
+
     return (
-        <div className="space-y-6">
-            <div>
-                <h1 className="text-2xl font-semibold text-slate-900">Activities</h1>
-                <p className="text-slate-600 text-sm">
-                    Account ID: <span className="font-medium">{accountId}</span>
-                </p>
+        <div>
+            <div className="flex justify-between items-start mb-6">
+                <div>
+                    <h1 className="text-2xl font-semibold text-slate-900">Activities</h1>
+                    <p className="text-slate-600 text-sm">
+                        Account ID: <span className="font-medium">{accountId}</span>
+                    </p>
+                </div>
+
+                <button onClick={openActivityPopup} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
+                    Add Activity
+                </button>
             </div>
 
-            <div className="bg-white border rounded-xl p-4">
-                <h2 className="font-semibold mb-3">Add Activity</h2>
-                {/* When a new activity is created, reload the list */}
-                {accountId ? <ActivityForm accountId={accountId} onCreated={load} /> : null}
-            </div>
+            <Popup open={isActivityPopupOpen} onClose={closeActivityPopup} title="Add Activity">
+                <ActivityForm accountId={accountId} onCreated={closeActivityPopup} />
+            </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">

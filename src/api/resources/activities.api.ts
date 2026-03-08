@@ -43,7 +43,7 @@ export const activitiesApi = {
 
     // v2
     // @ts-ignore
-    async remove(activityId: number): Promise<{ success?: boolean } | any> {
+    async delete(activityId: number): Promise<{ success?: boolean } | any> {
         const { data } = await http.delete(`/api/activities/${activityId}`);
         return data;
     },
