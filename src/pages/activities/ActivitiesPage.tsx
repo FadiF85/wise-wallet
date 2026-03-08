@@ -6,6 +6,7 @@ import type { NormalizedApiError } from "../../api/http";
 import ActivityForm from "./ActivityForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
+import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 
 export default function ActivitiesPage() {
     // Get account id from route params
@@ -17,6 +18,7 @@ export default function ActivitiesPage() {
     const [error, setError] = useState<string>("");
     // Popup related variables
     const [isActivityPopupOpen, setIsActivityPopupOpen] = useState(false);
+    const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
     // Actions related
     const [selectedActivity, setSelectedActivity] = useState<Activity>();
 
@@ -57,10 +59,23 @@ export default function ActivitiesPage() {
         load();
     }
 
-    function editActivityPopup(activity: Activity) {
+    function openDeletePopup() {
+        setIsDeletePopupOpen(true);
+    }
+
+    function closeDeletePopup() {
+        setIsDeletePopupOpen(false);
+        load();
+    }
+
+    function editActivity(activity: Activity) {
         setIsActivityPopupOpen(true);
         setSelectedActivity(activity);
-        console.log(activity);
+    }
+
+    function deleteActivity(activity: Activity) {
+        setIsDeletePopupOpen(true);
+        setSelectedActivity(activity);
     }
 
     // @ts-ignore
@@ -82,6 +97,10 @@ export default function ActivitiesPage() {
 
             <Popup open={isActivityPopupOpen} onClose={closeActivityPopup} title="Add Activity">
                 <ActivityForm accountId={accountId} onCreated={closeActivityPopup} onUpdated={closeActivityPopup} activity={selectedActivity} />
+            </Popup>
+
+            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Activity">
+                <DeleteConfirmation objId={selectedActivity?.id} objType="activity" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
             </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">
@@ -137,8 +156,8 @@ export default function ActivitiesPage() {
                                     </td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editActivityPopup(a)} />
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" />
+                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editActivity(a)} />
+                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteActivity(a)} />
                                     </td>
                                 </tr>
                             ))}

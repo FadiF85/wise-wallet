@@ -51,13 +51,14 @@ const tempVendors: [Vendor] = [
 ];
 
 export default function ActivityForm({ accountId, onCreated, onUpdated, activity }: Props) {
-    const [form, setForm] = useState<FormState>({
+    const emptyForm: FormState = {
         user_id: 0,
         amount: "",
         category_id: "",
         vendor_id: "",
         note: "",
-    });
+    }
+    const [form, setForm] = useState<FormState>(emptyForm);
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -78,8 +79,11 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
 
             setBtnText("Update Activity");
             setBtnProcessingText("Updating...");
+        } else {
+            console.log("here.....", emptyForm)
+            setForm((p) => ({...emptyForm}));
         }
-    }, []);
+    }, [activity]);
 
     function onChange(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
