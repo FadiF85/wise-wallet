@@ -81,7 +81,7 @@ export default function ActivitiesPage() {
             </div>
 
             <Popup open={isActivityPopupOpen} onClose={closeActivityPopup} title="Add Activity">
-                <ActivityForm accountId={accountId} onCreated={closeActivityPopup} activity={selectedActivity} />
+                <ActivityForm accountId={accountId} onCreated={closeActivityPopup} onUpdated={closeActivityPopup} activity={selectedActivity} />
             </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">

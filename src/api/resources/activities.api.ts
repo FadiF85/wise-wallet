@@ -34,14 +34,12 @@ export const activitiesApi = {
         return data;
     },
 
-    // v2
     // @ts-ignore
     async update(activityId: number, payload: Partial<ActivityCreatePayload>): Promise<Activity> {
         const { data } = await http.put(`/api/activities/${activityId}`, payload);
         return data;
     },
 
-    // v2
     // @ts-ignore
     async delete(activityId: number): Promise<{ success?: boolean } | any> {
         const { data } = await http.delete(`/api/activities/${activityId}`);

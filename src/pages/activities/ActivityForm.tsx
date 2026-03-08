@@ -5,6 +5,7 @@ import type { NormalizedApiError } from "../../api/http";
 type Props = {
     accountId: string;
     onCreated?: () => void;
+    onUpdated?: () => void;
     activity?: Activity;
 };
 
@@ -49,7 +50,7 @@ const tempVendors: [Vendor] = [
     {id: 11, name: "Doordash"}
 ];
 
-export default function ActivityForm({ accountId, onCreated, activity }: Props) {
+export default function ActivityForm({ accountId, onCreated, onUpdated, activity }: Props) {
     const [form, setForm] = useState<FormState>({
         user_id: 0,
         amount: "",
@@ -60,6 +61,8 @@ export default function ActivityForm({ accountId, onCreated, activity }: Props) 
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
+    const [btnText, setBtnText] = useState<string>("Add Activity");
+    const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
 
     // Load activities when accountId changes
     useEffect(() => {
@@ -72,7 +75,9 @@ export default function ActivityForm({ accountId, onCreated, activity }: Props) 
                 note: activity.note
             }
             setForm((p) => ({...activityFields}));
-            console.log("activity", activity);
+
+            setBtnText("Update Activity");
+            setBtnProcessingText("Updating...");
         }
     }, []);
 
@@ -105,13 +110,24 @@ export default function ActivityForm({ accountId, onCreated, activity }: Props) 
             note: form.note ? form.note : null,
         };
 
+
+
         try {
-            await activitiesApi.create(accountId, payload);
+            if (activity) {
+                await activitiesApi.update(activity.id, payload);
+                onUpdated?.();
+            } else {
+                await activitiesApi.create(accountId, payload);
+                onCreated?.();
+            }
             setForm({ amount: "", category_id: "", vendor_id: "", note: "" });
-            onCreated?.();
         } catch (e2) {
             const err = e2 as NormalizedApiError;
-            setError(err?.normalizedMessage || "Failed to create activity");
+            if (activity) {
+                setError(err?.normalizedMessage || "Failed to update activity");
+            } else {
+                setError(err?.normalizedMessage || "Failed to create activity");
+            }
         } finally {
             setSaving(false);
         }
@@ -167,11 +183,8 @@ export default function ActivityForm({ accountId, onCreated, activity }: Props) 
             {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}
 
             <div className="md:col-span-4 flex justify-end">
-                <button
-                    disabled={saving}
-                    className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm disabled:opacity-60"
-                >
-                    {saving ? "Saving..." : "Add Activity"}
+                <button disabled={saving} className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm disabled:opacity-60">
+                    {saving ? btnProcessingText : btnText}
                 </button>
             </div>
         </form>
