@@ -9,8 +9,11 @@ import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 
 export default function ActivitiesPage() {
-    // Get account id from route params
-    const { accountId } = useParams<{ accountId: string }>();
+    /*
+    To be updated later..
+    It should be stored in the context state upon login
+     */
+    const accountId = 1;
 
     // Store raw API items, loading state, and error
     const [items, setItems] = useState<ApiList<Activity>>([]);

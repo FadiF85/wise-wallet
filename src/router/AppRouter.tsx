@@ -16,6 +16,7 @@ import NotFound from "../pages/NotFound";
 
 import { useAuth } from "../context/AuthContext";
 import {JSX} from "react";
+import CategoriesPage from "../pages/categories/CategoriesPage";
 
 function ProtectedRoute({ children }: { children: JSX.Element }) {
     const { isAuthenticated } = useAuth();
@@ -44,7 +45,8 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 >
-                    <Route path="activities/:accountId/" element={<ActivitiesPage />} />
+                    <Route path="activities" element={<ActivitiesPage />} />
+                    <Route path="categories" element={<CategoriesPage />} />
                     <Route path="" element={<Navigate to="/activities/1" replace />} />
                 </Route>
 
