@@ -12,29 +12,14 @@ type Props = {
 type FormState = {
     user_id: number,
     amount: string;
-    category_id: string;
-    vendor_id: string;
+    merchant_id: string;
     note: string;
 };
-
-type Category = {
-    id: number;
-    title: string;
-}
 
 type Vendor = {
     id: number;
     name: string;
 }
-
-const tempCategories: [Category] = [
-    {id: 1, title: "Groceries"},
-    {id: 2, title: "Outings"},
-    {id: 3, title: "Donations"},
-    {id: 4, title: "Gifts"},
-    {id: 5, title: "Auto Gas"},
-    {id: 6, title: "Ordered Meals"},
-];
 
 const tempVendors: [Vendor] = [
     {id: 1, name: "Food Basics"},
@@ -54,12 +39,10 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
     const emptyForm: FormState = {
         user_id: 0,
         amount: "",
-        category_id: "",
-        vendor_id: "",
+        merchant_id: "",
         note: "",
     }
     const [form, setForm] = useState<FormState>(emptyForm);
-
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [btnText, setBtnText] = useState<string>("Add Activity");
@@ -67,12 +50,13 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
 
     // Load activities when accountId changes
     useEffect(() => {
+        console.log("activity")
+
         if (activity) {
             const activityFields: FormState = {
                 user_id: activity.user_id,
                 amount: activity.amount.toString(),
-                category_id: activity.category_id.toString(),
-                vendor_id: activity.vendor_id.toString(),
+                merchant_id: activity.merchant_id.toString(),
                 note: activity.note
             }
             setForm((p) => ({...activityFields}));
@@ -81,7 +65,7 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
             setBtnProcessingText("Updating...");
         } else {
             console.log("here.....", emptyForm)
-            setForm((p) => ({...emptyForm}));
+            setForm(emptyForm);
         }
     }, [activity]);
 
@@ -107,14 +91,11 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
         }
 
         const payload: ActivityCreatePayload = {
-            user_id: 2,
+            user_id: 1,
             amount: amountNum,
-            category_id: form.category_id ? Number(form.category_id) : null,
-            vendor_id: form.vendor_id ? Number(form.vendor_id) : null,
+            merchant_id: form.merchant_id ? Number(form.merchant_id) : null,
             note: form.note ? form.note : null,
         };
-
-
 
         try {
             if (activity) {
@@ -124,7 +105,7 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
                 await activitiesApi.create(accountId, payload);
                 onCreated?.();
             }
-            setForm({ amount: "", category_id: "", vendor_id: "", note: "" });
+            setForm({ user_id: 0, amount: "", merchant_id: "", note: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
             if (activity) {
@@ -153,19 +134,9 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
-                <select name="category_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.category_id} onChange={onChange}>
-                    <option value="">Select Category</option>
-                    {tempCategories.map((c) => (
-                        <option key={c.id} value={c.id}>{c.title}</option>
-                    ))}
-                </select>
-            </div>
-
-            <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Vendor</label>
-                <select name="vendor_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.vendor_id} onChange={onChange}>
-                    <option value="">Select Vendor</option>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Merchant</label>
+                <select name="merchant_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.merchant_id} onChange={onChange}>
+                    <option value="">Select Merchant</option>
                     {tempVendors.map((v) => (
                         <option key={v.id} value={v.id}>{v.name}</option>
                     ))}

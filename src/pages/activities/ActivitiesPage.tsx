@@ -130,7 +130,7 @@ export default function ActivitiesPage() {
                                 <th className="px-4 py-3">#</th>
                                 <th className="px-4 py-3">Amount</th>
                                 <th className="px-4 py-3">Category</th>
-                                <th className="px-4 py-3">Vendor</th>
+                                <th className="px-4 py-3">Merchant</th>
                                 <th className="px-4 py-3">Note</th>
                                 <th className="px-4 py-3">Created</th>
                                 <th className="px-4 py-3">Actions</th>
@@ -142,7 +142,7 @@ export default function ActivitiesPage() {
                                     <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">{a.amount}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.vendor ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.merchant ?? "-"}</td>
                                     <td className="px-4 py-3">{a.note ?? ""}</td>
                                     <td className="px-4 py-3">
                                         {a.created_at

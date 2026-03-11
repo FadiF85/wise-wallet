@@ -4,8 +4,7 @@ export type Activity = {
     id: number;
     amount: string | number; // backend may return string for decimals
     user_id: number;
-    category_id: number | null;
-    vendor_id: number | null;
+    merchant_id: number | null;
     note: string | null;
     created_at?: string | null;
     updated_at?: string | null;
@@ -14,8 +13,7 @@ export type Activity = {
 export type ActivityCreatePayload = {
     amount: number;
     user_id: number;
-    category_id: number | null;
-    vendor_id: number | null;
+    merchant_id: number | null;
     note: string | null;
 };
 
