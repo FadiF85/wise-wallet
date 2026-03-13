@@ -3,6 +3,9 @@ import { useParams } from "react-router-dom";
 import { categoriesApi, Category, ApiList } from "../../api/resources/categories.api";
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
+import {Popup} from "../../components/Popup";
+import CategoryForm from "./CategoryForm";
+import {Activity} from "../../api/resources/activities.api";
 
 export default function CategoriesPage() {
     /*
@@ -15,6 +18,13 @@ export default function CategoriesPage() {
     const [items, setItems] = useState<ApiList<Category>>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
+
+    // Popup related variables
+    const [isCategoryPopupOpen, setIsCategoryPopupOpen] = useState(false);
+    const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
+
+    // Actions related
+    const [selectedCategory, setSelectedCategory] = useState<Category>();
 
     // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
@@ -44,6 +54,15 @@ export default function CategoriesPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [accountId]);
 
+    function openCategoryPopup() {
+        setIsCategoryPopupOpen(true);
+    }
+
+    function closeCategoryPopup() {
+        setIsCategoryPopupOpen(false);
+        load();
+    }
+
     // @ts-ignore
     // @ts-ignore
     return (
@@ -56,11 +75,15 @@ export default function CategoriesPage() {
                     </p>
                 </div>
 
+                <button onClick={openCategoryPopup} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
+                    Add Category
+                </button>
+
             </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
-                    <h2 className="font-semibold">All Categories</h2>
+                <h2 className="font-semibold">All Categories</h2>
                     {/* Manual reload */}
                     <button
                         onClick={load}
@@ -93,7 +116,7 @@ export default function CategoriesPage() {
                                 <tr key={c.id} className="text-slate-800">
                                     <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">{c.title}</td>
-                                    <td className="px-4 py-3">{c.budget ?? "-"}</td>
+                                    <td className="px-4 py-3">${c.budget ?? "-"}</td>
                                     <td className="px-4 py-3">{c.type ?? "-"}</td>
                                 </tr>
                             ))}
@@ -102,6 +125,10 @@ export default function CategoriesPage() {
                     </div>
                 )}
             </div>
+
+            <Popup open={isCategoryPopupOpen} onClose={closeCategoryPopup} title="Add Activity">
+                <CategoryForm accountId={accountId} onCreated={closeCategoryPopup} onUpdated={closeCategoryPopup} category={selectedCategory} />
+            </Popup>
         </div>
     );
 }

@@ -62,10 +62,6 @@ export default function ActivitiesPage() {
         load();
     }
 
-    function openDeletePopup() {
-        setIsDeletePopupOpen(true);
-    }
-
     function closeDeletePopup() {
         setIsDeletePopupOpen(false);
         load();

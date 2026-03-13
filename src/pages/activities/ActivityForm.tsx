@@ -3,7 +3,7 @@ import {activitiesApi, Activity, ActivityCreatePayload} from "../../api/resource
 import type { NormalizedApiError } from "../../api/http";
 
 type Props = {
-    accountId: string;
+    accountId: number;
     onCreated?: () => void;
     onUpdated?: () => void;
     activity?: Activity;
