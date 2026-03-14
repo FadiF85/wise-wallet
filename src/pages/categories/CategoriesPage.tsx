@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
 import { categoriesApi, Category, ApiList } from "../../api/resources/categories.api";
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import {Popup} from "../../components/Popup";
 import CategoryForm from "./CategoryForm";
-import {Activity} from "../../api/resources/activities.api";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 
@@ -28,10 +26,9 @@ export default function CategoriesPage() {
     // Actions related
     const [selectedCategory, setSelectedCategory] = useState<Category | undefined>();
 
-    // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
 
-    // Fetch activities for the current account
+    // Fetch categories for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
@@ -45,7 +42,7 @@ export default function CategoriesPage() {
             setItems(data.data.categories);
         } catch (e) {
             const err = e as NormalizedApiError;
-            setError(err?.normalizedMessage || "Failed to load activities");
+            setError(err?.normalizedMessage || "Failed to load categories");
         } finally {
             setLoading(false);
         }
@@ -116,7 +113,7 @@ export default function CategoriesPage() {
                 ) : loading ? (
                     <div className="p-4 text-sm text-slate-600">Loading…</div>
                 ) : normalized.length === 0 ? (
-                    <div className="p-4 text-sm text-slate-600">No activities yet.</div>
+                    <div className="p-4 text-sm text-slate-600">No categories yet.</div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-sm">
@@ -149,7 +146,7 @@ export default function CategoriesPage() {
                 )}
             </div>
 
-            <Popup open={isCategoryPopupOpen} onClose={closeCategoryPopup} title="Add Activity">
+            <Popup open={isCategoryPopupOpen} onClose={closeCategoryPopup} title="Add Category">
                 <CategoryForm accountId={accountId} onCreated={closeCategoryPopup} onUpdated={closeCategoryPopup} category={selectedCategory} />
             </Popup>
 

@@ -19,6 +19,9 @@ export default function AppLayout() {
                         <Link to="/categories" className="text-slate-900">
                             Categories
                         </Link>
+                        <Link to="/merchants" className="text-slate-900">
+                            Merchants
+                        </Link>
                         {/*<button onClick={logout} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">*/}
                         {/*    Logout*/}
                         {/*</button>*/}
