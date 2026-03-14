@@ -47,7 +47,7 @@ export default function AppRouter() {
                 >
                     <Route path="activities" element={<ActivitiesPage />} />
                     <Route path="categories" element={<CategoriesPage />} />
-                    <Route path="" element={<Navigate to="/activities/1" replace />} />
+                    <Route path="" element={<Navigate to="/activities" replace />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

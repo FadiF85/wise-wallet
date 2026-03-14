@@ -23,7 +23,7 @@ export default function ActivitiesPage() {
     const [isActivityPopupOpen, setIsActivityPopupOpen] = useState(false);
     const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
     // Actions related
-    const [selectedActivity, setSelectedActivity] = useState<Activity>();
+    const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>();
 
     // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
@@ -35,6 +35,7 @@ export default function ActivitiesPage() {
 
         setLoading(true);
         setError("");
+        setSelectedActivity(undefined)
 
         try {
             const data = await activitiesApi.listByAccount(accountId);

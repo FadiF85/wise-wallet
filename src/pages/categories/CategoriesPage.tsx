@@ -6,6 +6,8 @@ import type { NormalizedApiError } from "../../api/http";
 import {Popup} from "../../components/Popup";
 import CategoryForm from "./CategoryForm";
 import {Activity} from "../../api/resources/activities.api";
+import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
+import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 
 export default function CategoriesPage() {
     /*
@@ -24,7 +26,7 @@ export default function CategoriesPage() {
     const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
 
     // Actions related
-    const [selectedCategory, setSelectedCategory] = useState<Category>();
+    const [selectedCategory, setSelectedCategory] = useState<Category | undefined>();
 
     // Always work with a plain Activity[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
@@ -36,6 +38,7 @@ export default function CategoriesPage() {
 
         setLoading(true);
         setError("");
+        setSelectedCategory(undefined);
 
         try {
             const data = await categoriesApi.listByAccount(accountId);
@@ -63,7 +66,21 @@ export default function CategoriesPage() {
         load();
     }
 
-    // @ts-ignore
+    function editCategory(category: Category) {
+        setIsCategoryPopupOpen(true);
+        setSelectedCategory(category);
+    }
+
+    function deleteCategory(category: Category) {
+        setIsDeletePopupOpen(true);
+        setSelectedCategory(category);
+    }
+
+    function closeDeletePopup() {
+        setIsDeletePopupOpen(false);
+        load();
+    }
+
     // @ts-ignore
     return (
         <div>
@@ -109,6 +126,7 @@ export default function CategoriesPage() {
                                 <th className="px-4 py-3">Title</th>
                                 <th className="px-4 py-3">Budget</th>
                                 <th className="px-4 py-3">Type</th>
+                                <th className="px-4 py-3">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
@@ -118,6 +136,11 @@ export default function CategoriesPage() {
                                     <td className="px-4 py-3">{c.title}</td>
                                     <td className="px-4 py-3">${c.budget ?? "-"}</td>
                                     <td className="px-4 py-3">{c.type ?? "-"}</td>
+                                    {/* Delete action placeholder */}
+                                    <td className="text-center px-4 pt-3 flex gap-3 items-center">
+                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editCategory(c)} />
+                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteCategory(c)} />
+                                    </td>
                                 </tr>
                             ))}
                             </tbody>
@@ -128,6 +151,10 @@ export default function CategoriesPage() {
 
             <Popup open={isCategoryPopupOpen} onClose={closeCategoryPopup} title="Add Activity">
                 <CategoryForm accountId={accountId} onCreated={closeCategoryPopup} onUpdated={closeCategoryPopup} category={selectedCategory} />
+            </Popup>
+
+            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Category">
+                <DeleteConfirmation objId={selectedCategory?.id} objType="category" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
             </Popup>
         </div>
     );

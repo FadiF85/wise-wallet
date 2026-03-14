@@ -34,6 +34,8 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
 
     // Load activities when accountId changes
     useEffect(() => {
+        console.log("category exists!!!", category);
+
         if (category) {
             const categoryFields: FormState = {
                 account_id: category.account_id,

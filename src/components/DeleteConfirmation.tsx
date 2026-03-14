@@ -3,6 +3,7 @@
 import React, {useEffect, useState} from "react";
 import {activitiesApi} from "../api/resources/activities.api";
 import type {NormalizedApiError} from "../api/http";
+import {categoriesApi} from "../api/resources/categories.api";
 
 type Props = {
     objId?: number;
@@ -25,7 +26,11 @@ export function DeleteConfirmation({ objId, objType, onConfirm, onCancel }: Prop
         setError("");
 
         try {
-            await activitiesApi.delete(objId);
+            if (objType === "activity") {
+                await activitiesApi.delete(objId);
+            } else if (objType === "category") {
+                await categoriesApi.delete(objId);
+            }
             onConfirm?.();
         } catch (e2) {
             const err = e2 as NormalizedApiError;
