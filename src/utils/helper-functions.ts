@@ -1,4 +1,4 @@
-import type { ApiList } from "../api/resources/activities.api";
+import type { ApiList } from "../api/resources/spendings.api";
 
 export function normalizeList<T>(input: ApiList<T>): T[] {
     // 1. If the value already is an array, just use it as-is

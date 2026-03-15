@@ -30,7 +30,7 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
 
     const normalizedCategories = useMemo(() => normalizeList(accountCategories), [accountCategories]);
 
-    // Load activities when accountId changes
+    // Load spendings when accountId changes
     useEffect(() => {
 
         if (merchant) {

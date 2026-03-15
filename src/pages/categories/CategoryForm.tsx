@@ -32,7 +32,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
 
     const categoryTypes: [string, string] = ["Monthly", "Yearly"];
 
-    // Load activities when accountId changes
+    // Load spendings when accountId changes
     useEffect(() => {
         console.log("category exists!!!", category);
 

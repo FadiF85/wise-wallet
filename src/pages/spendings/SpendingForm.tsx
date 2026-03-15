@@ -1,12 +1,14 @@
-import {useEffect, useState} from "react";
-import {activitiesApi, Activity, ActivityCreatePayload} from "../../api/resources/activities.api";
+import {useEffect, useMemo, useState} from "react";
+import {spendingsApi, Spending, SpendingCreatePayload} from "../../api/resources/spendings.api";
 import type { NormalizedApiError } from "../../api/http";
+import {ApiList, Merchant, merchantsApi} from "../../api/resources/merchants.api";
+import {normalizeList} from "../../utils/helper-functions";
 
 type Props = {
     accountId: number;
     onCreated?: () => void;
     onUpdated?: () => void;
-    activity?: Activity;
+    spending?: Spending;
 };
 
 type FormState = {
@@ -16,26 +18,8 @@ type FormState = {
     note: string;
 };
 
-type Vendor = {
-    id: number;
-    name: string;
-}
 
-const tempVendors: [Vendor] = [
-    {id: 1, name: "Food Basics"},
-    {id: 2, name: "Walmart"},
-    {id: 3, name: "Costco"},
-    {id: 4, name: "Starbucks"},
-    {id: 5, name: "St. Mina"},
-    {id: 6, name: "Tim Hortons"},
-    {id: 7, name: "Centex"},
-    {id: 8, name: "Petro Canada"},
-    {id: 9, name: "Esso"},
-    {id: 10, name: "Uber Eats"},
-    {id: 11, name: "Doordash"}
-];
-
-export default function ActivityForm({ accountId, onCreated, onUpdated, activity }: Props) {
+export default function SpendingForm({ accountId, onCreated, onUpdated, spending }: Props) {
     const emptyForm: FormState = {
         user_id: 0,
         amount: "",
@@ -45,29 +29,34 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
     const [form, setForm] = useState<FormState>(emptyForm);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
-    const [btnText, setBtnText] = useState<string>("Add Activity");
+    const [btnText, setBtnText] = useState<string>("Add Spending");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
+    const [accountMerchants, setAccountMerchants] = useState<ApiList<Merchant>>([]);
 
-    // Load activities when accountId changes
+    const normalizedMerchants = useMemo(() => normalizeList(accountMerchants), [accountMerchants]);
+
+    // Load spendings when accountId changes
     useEffect(() => {
-        console.log("activity")
+        console.log("spending")
 
-        if (activity) {
-            const activityFields: FormState = {
-                user_id: activity.user_id,
-                amount: activity.amount.toString(),
-                merchant_id: activity.merchant_id.toString(),
-                note: activity.note
+        if (spending) {
+            const spendingFields: FormState = {
+                user_id: spending.user_id,
+                amount: spending.amount.toString(),
+                merchant_id: spending.merchant_id.toString(),
+                note: spending.note
             }
-            setForm((p) => ({...activityFields}));
+            setForm((p) => ({...spendingFields}));
 
-            setBtnText("Update Activity");
+            setBtnText("Update Spending");
             setBtnProcessingText("Updating...");
         } else {
             console.log("here.....", emptyForm)
             setForm(emptyForm);
         }
-    }, [activity]);
+
+        loadAccountMerchants();
+    }, [spending]);
 
     function onChange(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -90,7 +79,7 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
             return;
         }
 
-        const payload: ActivityCreatePayload = {
+        const payload: SpendingCreatePayload = {
             user_id: 1,
             amount: amountNum,
             merchant_id: form.merchant_id ? Number(form.merchant_id) : null,
@@ -98,23 +87,38 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
         };
 
         try {
-            if (activity) {
-                await activitiesApi.update(activity.id, payload);
+            if (spending) {
+                await spendingsApi.update(spending.id, payload);
                 onUpdated?.();
             } else {
-                await activitiesApi.create(accountId, payload);
+                await spendingsApi.create(accountId, payload);
                 onCreated?.();
             }
             setForm({ user_id: 0, amount: "", merchant_id: "", note: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
-            if (activity) {
-                setError(err?.normalizedMessage || "Failed to update activity");
+            if (spending) {
+                setError(err?.normalizedMessage || "Failed to update spending");
             } else {
-                setError(err?.normalizedMessage || "Failed to create activity");
+                setError(err?.normalizedMessage || "Failed to create spending");
             }
         } finally {
             setSaving(false);
+        }
+    }
+
+    // @ts-ignore
+    async function loadAccountMerchants() {
+        if (!accountId) return;
+
+        try {
+            const data = await merchantsApi.listByAccount(accountId);
+            setAccountMerchants(data.data.merchants);
+        } catch (e) {
+            const err = e as NormalizedApiError;
+            setError(err?.normalizedMessage || "Failed to load merchants");
+        } finally {
+
         }
     }
 
@@ -137,8 +141,8 @@ export default function ActivityForm({ accountId, onCreated, onUpdated, activity
                 <label className="block text-xs font-medium text-slate-700 mb-1">Merchant</label>
                 <select name="merchant_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.merchant_id} onChange={onChange}>
                     <option value="">Select Merchant</option>
-                    {tempVendors.map((v) => (
-                        <option key={v.id} value={v.id}>{v.name}</option>
+                    {normalizedMerchants.map((m) => (
+                        <option key={m.id} value={m.id}>{m.name}</option>
                     ))}
                 </select>
             </div>

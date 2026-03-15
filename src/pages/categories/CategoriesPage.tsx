@@ -48,7 +48,7 @@ export default function CategoriesPage() {
         }
     }
 
-    // Load activities when accountId changes
+    // Load spendings when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps

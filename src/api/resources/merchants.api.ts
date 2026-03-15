@@ -4,6 +4,7 @@ export type Merchant = {
     id: number;
     name: string;
     category_id: number;
+    category: string;
     account_id: number;
     created_at?: string | null;
     updated_at?: string | null;

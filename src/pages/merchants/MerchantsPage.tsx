@@ -26,10 +26,10 @@ export default function MerchantsPage() {
     // Actions related
     const [selectedMerchant, setSelectedMerchant] = useState<Merchant | undefined>();
 
-    // Always work with a plain Activity[] in the UI
+    // Always work with a plain Spending[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
 
-    // Fetch activities for the current account
+    // Fetch spendings for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
@@ -49,7 +49,7 @@ export default function MerchantsPage() {
         }
     }
 
-    // Load activities when accountId changes
+    // Load spendings when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
