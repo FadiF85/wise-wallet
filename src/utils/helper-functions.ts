@@ -11,3 +11,8 @@ export function normalizeList<T>(input: ApiList<T>): T[] {
     // 3. Fallback: if neither is true, use an empty array
     return [];
 }
+
+
+export function formatDateToYMD(date: Date): string {
+    return date.toISOString().split("T")[0];
+}

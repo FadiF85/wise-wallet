@@ -13,30 +13,24 @@ type Props = {
 
 type FormState = {
     name: string;
-    category_id: number;
 };
 
 export default function MerchantForm({ accountId, onCreated, onUpdated, merchant }: Props) {
     const emptyForm: FormState = {
         name: "",
-        category_id: 0,
     }
     const [form, setForm] = useState<FormState>(emptyForm);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [btnText, setBtnText] = useState<string>("Add Merchant");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
-    const [accountCategories, setAccountCategories] = useState<ApiList<Category>>([]);
-
-    const normalizedCategories = useMemo(() => normalizeList(accountCategories), [accountCategories]);
 
     // Load spendings when accountId changes
     useEffect(() => {
 
         if (merchant) {
             const merchantFields: FormState = {
-                name: merchant.name,
-                category_id: merchant.category_id,
+                name: merchant.name
             }
             setForm((p) => ({...merchantFields}));
 
@@ -47,23 +41,10 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
             setForm(emptyForm);
         }
 
-        loadCategories();
+        // loadCategories();
     }, [merchant]);
 
-    // @ts-ignore
-    async function loadCategories() {
-        if (!accountId) return;
 
-        try {
-            const data = await categoriesApi.listByAccount(accountId);
-            setAccountCategories(data.data.categories);
-        } catch (e) {
-            const err = e as NormalizedApiError;
-            setError(err?.normalizedMessage || "Failed to load categories");
-        } finally {
-
-        }
-    }
 
     function onChange(
         e: React.ChangeEvent<HTMLInputElement>
@@ -81,7 +62,6 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
         const payload: MerchantCreatePayload = {
             name: form.name,
             account_id: accountId,
-            category_id: form.category_id,
         };
 
         try {
@@ -117,17 +97,6 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
                     className="w-full border rounded-md px-3 py-2 text-sm"
                     placeholder="Merchant's name"
                 />
-            </div>
-
-            <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
-                <select name="category_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
-                        value={form.category_id} onChange={onChange}>
-                    <option value="">Select Category</option>
-                    {normalizedCategories.map((c, i) => (
-                        <option key={c.id} value={c.id}>{c.title}</option>
-                    ))}
-                </select>
             </div>
 
             {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}

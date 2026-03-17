@@ -4,7 +4,9 @@ export type Spending = {
     id: number;
     amount: string | number; // backend may return string for decimals
     user_id: number;
+    category_id: number;
     merchant_id: number | null;
+    transaction_date: string | null;
     note: string | null;
     created_at?: string | null;
     updated_at?: string | null;
@@ -13,7 +15,9 @@ export type Spending = {
 export type SpendingCreatePayload = {
     amount: number;
     user_id: number;
+    category_id: number;
     merchant_id: number | null;
+    transaction_date: string | null;
     note: string | null;
 };
 

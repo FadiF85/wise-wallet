@@ -2,7 +2,10 @@ import {useEffect, useMemo, useState} from "react";
 import {spendingsApi, Spending, SpendingCreatePayload} from "../../api/resources/spendings.api";
 import type { NormalizedApiError } from "../../api/http";
 import {ApiList, Merchant, merchantsApi} from "../../api/resources/merchants.api";
-import {normalizeList} from "../../utils/helper-functions";
+import {formatDateToYMD, normalizeList} from "../../utils/helper-functions";
+import {categoriesApi, Category} from "../../api/resources/categories.api";
+import { Button } from "flowbite-react";
+import { Datepicker } from "flowbite-react";
 
 type Props = {
     accountId: number;
@@ -14,7 +17,9 @@ type Props = {
 type FormState = {
     user_id: number,
     amount: string;
+    category_id: string;
     merchant_id: string;
+    transaction_date: Date | null;
     note: string;
 };
 
@@ -23,7 +28,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     const emptyForm: FormState = {
         user_id: 0,
         amount: "",
+        category_id: "",
         merchant_id: "",
+        transaction_date: null,
         note: "",
     }
     const [form, setForm] = useState<FormState>(emptyForm);
@@ -32,8 +39,10 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     const [btnText, setBtnText] = useState<string>("Add Spending");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
     const [accountMerchants, setAccountMerchants] = useState<ApiList<Merchant>>([]);
+    const [accountCategories, setAccountCategories] = useState<ApiList<Category>>([]);
 
     const normalizedMerchants = useMemo(() => normalizeList(accountMerchants), [accountMerchants]);
+    const normalizedCategories = useMemo(() => normalizeList(accountCategories), [accountCategories]);
 
     // Load spendings when accountId changes
     useEffect(() => {
@@ -43,7 +52,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             const spendingFields: FormState = {
                 user_id: spending.user_id,
                 amount: spending.amount.toString(),
+                category_id: spending.category_id.toString(),
                 merchant_id: spending.merchant_id.toString(),
+                transaction_date: spending.transaction_date ? new Date(spending.transaction_date) : null,
                 note: spending.note
             }
             setForm((p) => ({...spendingFields}));
@@ -51,10 +62,10 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             setBtnText("Update Spending");
             setBtnProcessingText("Updating...");
         } else {
-            console.log("here.....", emptyForm)
             setForm(emptyForm);
         }
 
+        loadCategories();
         loadAccountMerchants();
     }, [spending]);
 
@@ -63,6 +74,10 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     ) {
         const { name, value } = e.target;
         setForm((p) => ({ ...p, [name]: value }));
+    }
+
+    function setDate(date) {
+        setForm((p) => ({ ...p, transaction_date: date }));
     }
 
     // @ts-ignore
@@ -82,7 +97,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         const payload: SpendingCreatePayload = {
             user_id: 1,
             amount: amountNum,
+            category_id: Number(form.category_id),
             merchant_id: form.merchant_id ? Number(form.merchant_id) : null,
+            transaction_date: formatDateToYMD(form.transaction_date),
             note: form.note ? form.note : null,
         };
 
@@ -94,7 +111,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 await spendingsApi.create(accountId, payload);
                 onCreated?.();
             }
-            setForm({ user_id: 0, amount: "", merchant_id: "", note: "" });
+            setForm({ user_id: 0, amount: "", category_id: "", merchant_id: "", transaction_date: null, note: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
             if (spending) {
@@ -122,6 +139,21 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         }
     }
 
+    // @ts-ignore
+    async function loadCategories() {
+        if (!accountId) return;
+
+        try {
+            const data = await categoriesApi.listByAccount(accountId);
+            setAccountCategories(data.data.categories);
+        } catch (e) {
+            const err = e as NormalizedApiError;
+            setError(err?.normalizedMessage || "Failed to load categories");
+        } finally {
+
+        }
+    }
+
     return (
         <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
@@ -138,8 +170,20 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Merchant</label>
-                <select name="merchant_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white" value={form.merchant_id} onChange={onChange}>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
+                <select name="category_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                        value={form.category_id} onChange={onChange}>
+                    <option value="">Select Category</option>
+                    {normalizedCategories.map((c) => (
+                        <option key={c.id} value={c.id}>{c.title}</option>
+                    ))}
+                </select>
+            </div>
+
+            <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Merchant (Optional)</label>
+                <select name="merchant_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                        value={form.merchant_id} onChange={onChange}>
                     <option value="">Select Merchant</option>
                     {normalizedMerchants.map((m) => (
                         <option key={m.id} value={m.id}>{m.name}</option>
@@ -159,10 +203,25 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 />
             </div>
 
+            <div className="md:col-span-4">
+                <label className="block text-xs font-medium text-slate-700 mb-1">Date</label>
+                <Datepicker value={form.transaction_date || new Date()}
+                    onChange={(date) =>
+                        setForm((prev) => ({
+                            ...prev,
+                            transaction_date: date ?? null,
+                        }))
+                    }
+                />
+            </div>
+
+
+
             {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}
 
             <div className="md:col-span-4 flex justify-end">
-                <button disabled={saving} className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm disabled:opacity-60">
+                <button disabled={saving}
+                        className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm disabled:opacity-60">
                     {saving ? btnProcessingText : btnText}
                 </button>
             </div>

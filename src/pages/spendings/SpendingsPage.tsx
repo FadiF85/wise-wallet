@@ -127,33 +127,22 @@ export default function SpendingsPage() {
                         <table className="min-w-full text-sm">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
-                                <th className="px-4 py-3">#</th>
                                 <th className="px-4 py-3">Amount</th>
                                 <th className="px-4 py-3">Category</th>
                                 <th className="px-4 py-3">Merchant</th>
+                                <th className="px-4 py-3">Date</th>
                                 <th className="px-4 py-3">Note</th>
-                                <th className="px-4 py-3">Created</th>
                                 <th className="px-4 py-3">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
                             {normalized.map((a, i) => (
                                 <tr key={a.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">${a.amount}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.merchant ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.note ?? ""}</td>
-                                    <td className="px-4 py-3">
-                                        {a.created_at
-                                            ? new Date(a.created_at).toLocaleString("en-CA", {
-                                                timeZone: "America/Toronto",
-                                                year: "numeric",
-                                                month: "short",
-                                                day: "2-digit",
-                                            })
-                                            : "-"}
-                                    </td>
+                                    <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.note ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
                                         <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editSpending(a)} />
