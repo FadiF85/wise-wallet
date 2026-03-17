@@ -6,6 +6,7 @@ export type Spending = {
     user_id: number;
     category_id: number;
     merchant_id: number | null;
+    payment_method_id: number | null;
     transaction_date: string | null;
     note: string | null;
     created_at?: string | null;
@@ -17,6 +18,7 @@ export type SpendingCreatePayload = {
     user_id: number;
     category_id: number;
     merchant_id: number | null;
+    payment_method_id: number | null;
     transaction_date: string | null;
     note: string | null;
 };

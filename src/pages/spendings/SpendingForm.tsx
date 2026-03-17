@@ -6,6 +6,7 @@ import {formatDateToYMD, normalizeList} from "../../utils/helper-functions";
 import {categoriesApi, Category} from "../../api/resources/categories.api";
 import { Button } from "flowbite-react";
 import { Datepicker } from "flowbite-react";
+import {PaymentMethod, paymentMethodsApi} from "../../api/resources/payment-methods.api";
 
 type Props = {
     accountId: number;
@@ -19,6 +20,7 @@ type FormState = {
     amount: string;
     category_id: string;
     merchant_id: string;
+    payment_method_id: string;
     transaction_date: Date | null;
     note: string;
 };
@@ -30,6 +32,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         amount: "",
         category_id: "",
         merchant_id: "",
+        payment_method_id: "",
         transaction_date: null,
         note: "",
     }
@@ -40,9 +43,11 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
     const [accountMerchants, setAccountMerchants] = useState<ApiList<Merchant>>([]);
     const [accountCategories, setAccountCategories] = useState<ApiList<Category>>([]);
+    const [accountPaymentMethods, setAccountPaymentMethods] = useState<ApiList<PaymentMethod>>([]);
 
     const normalizedMerchants = useMemo(() => normalizeList(accountMerchants), [accountMerchants]);
     const normalizedCategories = useMemo(() => normalizeList(accountCategories), [accountCategories]);
+    const normalizedPaymentMethods = useMemo(() => normalizeList(accountPaymentMethods), [accountPaymentMethods]);
 
     // Load spendings when accountId changes
     useEffect(() => {
@@ -54,6 +59,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 amount: spending.amount.toString(),
                 category_id: spending.category_id.toString(),
                 merchant_id: spending.merchant_id.toString(),
+                payment_method_id: spending.payment_method_id.toString(),
                 transaction_date: spending.transaction_date ? new Date(spending.transaction_date) : null,
                 note: spending.note
             }
@@ -65,8 +71,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             setForm(emptyForm);
         }
 
-        loadCategories();
+        loadAccountCategories();
         loadAccountMerchants();
+        loadAccountPaymentMethods();
     }, [spending]);
 
     function onChange(
@@ -99,6 +106,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             amount: amountNum,
             category_id: Number(form.category_id),
             merchant_id: form.merchant_id ? Number(form.merchant_id) : null,
+            payment_method_id: form.payment_method_id ? Number(form.payment_method_id) : null,
             transaction_date: formatDateToYMD(form.transaction_date),
             note: form.note ? form.note : null,
         };
@@ -111,7 +119,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 await spendingsApi.create(accountId, payload);
                 onCreated?.();
             }
-            setForm({ user_id: 0, amount: "", category_id: "", merchant_id: "", transaction_date: null, note: "" });
+            setForm({ user_id: 0, amount: "", category_id: "", merchant_id: "", payment_method_id: "", transaction_date: null, note: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
             if (spending) {
@@ -140,7 +148,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     }
 
     // @ts-ignore
-    async function loadCategories() {
+    async function loadAccountCategories() {
         if (!accountId) return;
 
         try {
@@ -149,6 +157,21 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         } catch (e) {
             const err = e as NormalizedApiError;
             setError(err?.normalizedMessage || "Failed to load categories");
+        } finally {
+
+        }
+    }
+
+    // @ts-ignore
+    async function loadAccountPaymentMethods() {
+        if (!accountId) return;
+
+        try {
+            const data = await paymentMethodsApi.listByAccount(accountId);
+            setAccountPaymentMethods(data.data.paymentMethods);
+        } catch (e) {
+            const err = e as NormalizedApiError;
+            setError(err?.normalizedMessage || "Failed to load payment methods.");
         } finally {
 
         }
@@ -191,6 +214,17 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 </select>
             </div>
 
+            <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Payment Method (Optional)</label>
+                <select name="payment_method_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                        value={form.payment_method_id} onChange={onChange}>
+                    <option value="">Select Merchant</option>
+                    {normalizedPaymentMethods.map((p) => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                    ))}
+                </select>
+            </div>
+
             <div className="md:col-span-4">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Note</label>
                 <textarea
@@ -206,15 +240,14 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             <div className="md:col-span-4">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Date</label>
                 <Datepicker value={form.transaction_date || new Date()}
-                    onChange={(date) =>
-                        setForm((prev) => ({
-                            ...prev,
-                            transaction_date: date ?? null,
-                        }))
-                    }
+                            onChange={(date) =>
+                                setForm((prev) => ({
+                                    ...prev,
+                                    transaction_date: date ?? null,
+                                }))
+                            }
                 />
             </div>
-
 
 
             {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}
