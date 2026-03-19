@@ -183,6 +183,7 @@ export default function SpendingsPage() {
                                 <th className="px-4 py-3 w-2/12">Category</th>
                                 <th className="px-4 py-3 w-2/12">Merchant</th>
                                 <th className="px-4 py-3 w-1/12">Date</th>
+                                <th className="px-4 py-3 w-2/12">Payment Method</th>
                                 <th className="px-4 py-3">Note</th>
                                 <th className="px-4 py-3 w-1/12">Actions</th>
                             </tr>
@@ -194,6 +195,7 @@ export default function SpendingsPage() {
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.merchant ?? "-"}</td>
                                     <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
+                                    <td className="px-4 py-3">{a.payment_method ?? "-"}</td>
                                     <td className="px-4 py-3">{a.note ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">

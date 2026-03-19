@@ -51,20 +51,17 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
 
     // Load spendings when accountId changes
     useEffect(() => {
-        console.log("spending")
-
         if (spending) {
             const spendingFields: FormState = {
                 user_id: spending.user_id,
                 amount: spending.amount.toString(),
                 category_id: spending.category_id.toString(),
-                merchant_id: spending.merchant_id.toString(),
-                payment_method_id: spending.payment_method_id.toString(),
+                merchant_id: spending.merchant_id ? spending.merchant_id.toString() : null,
+                payment_method_id: spending.payment_method_id ? spending.payment_method_id.toString() : null,
                 transaction_date: spending.transaction_date ? new Date(spending.transaction_date) : null,
                 note: spending.note
             }
             setForm((p) => ({...spendingFields}));
-
             setBtnText("Update Spending");
             setBtnProcessingText("Updating...");
         } else {
@@ -81,10 +78,6 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     ) {
         const { name, value } = e.target;
         setForm((p) => ({ ...p, [name]: value }));
-    }
-
-    function setDate(date) {
-        setForm((p) => ({ ...p, transaction_date: date }));
     }
 
     // @ts-ignore
@@ -218,7 +211,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 <label className="block text-xs font-medium text-slate-700 mb-1">Payment Method (Optional)</label>
                 <select name="payment_method_id" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.payment_method_id} onChange={onChange}>
-                    <option value="">Select Merchant</option>
+                    <option value="">Select Payment Method</option>
                     {normalizedPaymentMethods.map((p) => (
                         <option key={p.id} value={p.id}>{p.name}</option>
                     ))}

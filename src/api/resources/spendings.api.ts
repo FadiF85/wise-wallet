@@ -1,12 +1,16 @@
 import { http } from "../http";
+import {Merchant} from "./merchants.api";
 
 export type Spending = {
     id: number;
     amount: string | number; // backend may return string for decimals
     user_id: number;
     category_id: number;
+    category: string;
     merchant_id: number | null;
+    merchant: string | null;
     payment_method_id: number | null;
+    payment_method: string | null
     transaction_date: string | null;
     note: string | null;
     created_at?: string | null;
