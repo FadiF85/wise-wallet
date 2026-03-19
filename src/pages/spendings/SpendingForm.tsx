@@ -33,7 +33,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         category_id: "",
         merchant_id: "",
         payment_method_id: "",
-        transaction_date: null,
+        transaction_date: new Date(),
         note: "",
     }
     const [form, setForm] = useState<FormState>(emptyForm);
@@ -220,11 +220,11 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
 
             <div className="md:col-span-4">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Date</label>
-                <Datepicker className="bg-white" value={form.transaction_date || new Date()}
+                <Datepicker className="bg-white" name="transaction_date" value={form.transaction_date || new Date()}
                             onChange={(date) =>
                                 setForm((prev) => ({
                                     ...prev,
-                                    transaction_date: date ?? null,
+                                    transaction_date: date ?? new Date(),
                                 }))
                             }
                 />

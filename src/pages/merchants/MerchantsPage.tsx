@@ -120,9 +120,8 @@ export default function MerchantsPage() {
                         <table className="min-w-full text-sm">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
-                                <th className="px-4 py-3">#</th>
-                                <th className="px-4 py-3">Name</th>
-                                <th className="px-4 py-3">Category</th>
+                                <th className="px-4 py-3 w-0/12">#</th>
+                                <th className="px-4 py-3 w-10/12">Name</th>
                                 <th className="px-4 py-3">Actions</th>
                             </tr>
                             </thead>
@@ -131,7 +130,6 @@ export default function MerchantsPage() {
                                 <tr key={m.id} className="text-slate-800">
                                     <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">{m.name}</td>
-                                    <td className="px-4 py-3">{m.category ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
                                         <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editMerchant(m)} />

@@ -119,11 +119,11 @@ export default function CategoriesPage() {
                         <table className="min-w-full text-sm">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
-                                <th className="px-4 py-3">#</th>
-                                <th className="px-4 py-3">Title</th>
-                                <th className="px-4 py-3">Budget</th>
-                                <th className="px-4 py-3">Type</th>
-                                <th className="px-4 py-3">Actions</th>
+                                <th className="px-4 py-3 w-0/12">#</th>
+                                <th className="px-4 py-3 w-4/12">Title</th>
+                                <th className="px-4 py-3 w-4/12">Budget</th>
+                                <th className="px-4 py-3 w-3/12">Type</th>
+                                <th className="px-4 py-3 w-1/12">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
