@@ -4,3 +4,70 @@
 
 
 html, body, #root { height: 100%; }
+
+.desktop-spendings {
+    display: none;
+}
+
+@media screen and (min-width: 900px) {
+    .mobile-spendings {
+        display: none;
+    }
+
+    .desktop-spendings {
+        display: table;
+    }
+}
+
+.accordion-title.spendings {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.accordion-title.spendings .left-col {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 8px 0 8px 32px;
+}
+.accordion-title.spendings .item, .accordion-content .item {
+    font-size: 12px;
+    min-width: 48%;
+}
+.accordion-title.spendings .item .item-label, .accordion-content.spendings .item .item-label {
+    font-weight: 700;
+}
+.accordion-title.spendings .item.index, .accordion-content.spendings .item.index {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    font-weight: 700;
+    width: 24px !important;
+    min-width: 0;
+    background-color: #0f172a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+.accordion-title.spendings .right-col {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-right: 8px;
+}
+.accordion-content.spendings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 8px 0 8px 32px;
+    width: calc(90% - 22px);
+}
+.accordion-content.spendings .item {
+    margin-bottom: 5px;
+}

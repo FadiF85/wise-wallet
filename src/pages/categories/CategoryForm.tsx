@@ -111,14 +111,14 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
                     value={form.title}
                     onChange={onChange}
                     type="text"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
                     placeholder="Category's title"
                 />
             </div>
 
             <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Type</label>
-                <select name="type" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                <select name="type" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.type} onChange={onChange}>
                     <option value="">Select Type</option>
                     {categoryTypes.map((t, i) => (
@@ -135,7 +135,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
                     onChange={onChange}
                     type="number"
                     step="0.01"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
                     placeholder="0.00"
                 />
             </div>

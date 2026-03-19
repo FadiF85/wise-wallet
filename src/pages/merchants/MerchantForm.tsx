@@ -86,7 +86,7 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
     }
 
     return (
-        <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-3 md:w-full">
+        <form onSubmit={onSubmit} className="grid grid-cols-1 md:w-full">
             <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Name</label>
                 <input
@@ -94,7 +94,7 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
                     value={form.name}
                     onChange={onChange}
                     type="text"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm mb-3"
                     placeholder="Merchant's name"
                 />
             </div>

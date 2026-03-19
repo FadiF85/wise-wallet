@@ -7,6 +7,7 @@ import SpendingForm from "./SpendingForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
+import {MyAccordion} from "../../components/Accordion";
 
 export default function SpendingsPage() {
     /*
@@ -124,15 +125,66 @@ export default function SpendingsPage() {
                     <div className="p-4 text-sm text-slate-600">No spendings yet.</div>
                 ) : (
                     <div className="overflow-x-auto">
-                        <table className="min-w-full text-sm">
+                        <div className="mobile-spendings">
+                            {normalized.map((a, i) => (
+                                <MyAccordion key={i}
+                                             title={<div className="accordion-title spendings">
+                                                 <div className="left-col">
+                                                     <div className="item index">
+                                                         <div className="item-label">{i + 1}</div>
+                                                     </div>
+                                                     <div className="item">
+                                                         <div className="item-label">Amount: </div>
+                                                         <div className="item-content">${a.amount}</div>
+                                                     </div>
+                                                     <div className="item">
+                                                         <div className="item-label">Category: </div>
+                                                         <div className="item-content">{a.category}</div>
+                                                     </div>
+                                                 </div>
+
+                                                 <div className="right-col">
+                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editSpending(a)} />
+                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteSpending(a)} />
+                                                 </div>
+                                             </div>}
+
+                                             body={
+                                                 <div className="accordion-content spendings">
+                                                     <div className="item">
+                                                         <div className="item-label">Merchant:</div>
+                                                         <div className="item-content">{a.merchant ?? "-"}</div>
+                                                     </div>
+
+                                                     <div className="item">
+                                                         <div className="item-label">Payment Method:</div>
+                                                         <div className="item-content">{a.payment_method ?? "-"}</div>
+                                                     </div>
+
+                                                     <div className="item">
+                                                         <div className="item-label">Date:</div>
+                                                         <div className="item-content">{a.transaction_date ?? "-"}</div>
+                                                     </div>
+
+                                                     <div className="item">
+                                                         <div className="item-label">Notes:</div>
+                                                         <div className="item-content">{a.note ?? "-"}</div>
+                                                     </div>
+                                                 </div>
+                                             }
+                                />
+                            ))}
+                        </div>
+
+                        <table className="min-w-full text-sm desktop-spendings">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
-                                <th className="px-4 py-3">Amount</th>
-                                <th className="px-4 py-3">Category</th>
-                                <th className="px-4 py-3">Merchant</th>
-                                <th className="px-4 py-3">Date</th>
+                                <th className="px-4 py-3 w-1/12">Amount</th>
+                                <th className="px-4 py-3 w-2/12">Category</th>
+                                <th className="px-4 py-3 w-2/12">Merchant</th>
+                                <th className="px-4 py-3 w-1/12">Date</th>
                                 <th className="px-4 py-3">Note</th>
-                                <th className="px-4 py-3">Actions</th>
+                                <th className="px-4 py-3 w-1/12">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">

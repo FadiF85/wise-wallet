@@ -179,7 +179,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
 
     return (
         <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div>
+            <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Amount</label>
                 <input
                     name="amount"
@@ -187,14 +187,14 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                     onChange={onChange}
                     type="number"
                     step="0.01"
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
                     placeholder="0.00"
                 />
             </div>
 
-            <div>
+            <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
-                <select name="category_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                <select name="category_id" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.category_id} onChange={onChange}>
                     <option value="">Select Category</option>
                     {normalizedCategories.map((c) => (
@@ -203,9 +203,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 </select>
             </div>
 
-            <div>
+            <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Merchant (Optional)</label>
-                <select name="merchant_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                <select name="merchant_id" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.merchant_id} onChange={onChange}>
                     <option value="">Select Merchant</option>
                     {normalizedMerchants.map((m) => (
@@ -214,9 +214,9 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 </select>
             </div>
 
-            <div>
+            <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Payment Method (Optional)</label>
-                <select name="payment_method_id" className="w-full border rounded-md px-3 py-2 text-sm bg-white"
+                <select name="payment_method_id" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.payment_method_id} onChange={onChange}>
                     <option value="">Select Merchant</option>
                     {normalizedPaymentMethods.map((p) => (
@@ -226,20 +226,8 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             </div>
 
             <div className="md:col-span-4">
-                <label className="block text-xs font-medium text-slate-700 mb-1">Note</label>
-                <textarea
-                    name="note"
-                    value={form.note}
-                    onChange={onChange}
-                    className="w-full border rounded-md px-3 py-2 text-sm"
-                    rows={3}
-                    placeholder="(optional)"
-                />
-            </div>
-
-            <div className="md:col-span-4">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Date</label>
-                <Datepicker value={form.transaction_date || new Date()}
+                <Datepicker className="bg-white" value={form.transaction_date || new Date()}
                             onChange={(date) =>
                                 setForm((prev) => ({
                                     ...prev,
@@ -249,6 +237,17 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
                 />
             </div>
 
+            <div className="md:col-span-4">
+                <label className="block text-xs font-medium text-slate-700 mb-1">Note</label>
+                <textarea
+                    name="note"
+                    value={form.note}
+                    onChange={onChange}
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
+                    rows={3}
+                    placeholder="(optional)"
+                />
+            </div>
 
             {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}
 
