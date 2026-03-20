@@ -12,7 +12,22 @@ export function normalizeList<T>(input: ApiList<T>): T[] {
     return [];
 }
 
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function formatDateToYMD(date: Date): string {
     return date.toISOString().split("T")[0];
+}
+
+export function formatDate(date: Date, year:boolean, month:boolean, day:boolean): string {
+    let formattedDate = "";
+    let _year = date.getFullYear();
+    let _month = date.getMonth();
+    let _day = date.getDate();
+
+    if (year && month && day) {
+        formattedDate = `${months[_month]} ${_day}, ${_year}`;
+    } else if (year && month && !day) {
+        formattedDate = `${months[_month]} ${_year}`;
+    }
+    return formattedDate;
 }

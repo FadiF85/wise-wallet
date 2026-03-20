@@ -18,6 +18,7 @@ import { useAuth } from "../context/AuthContext";
 import {JSX} from "react";
 import CategoriesPage from "../pages/categories/CategoriesPage";
 import MerchantsPage from "../pages/merchants/MerchantsPage";
+import SummariesPage from "../pages/summaries/SummariesPage";
 
 function ProtectedRoute({ children }: { children: JSX.Element }) {
     const { isAuthenticated } = useAuth();
@@ -50,6 +51,7 @@ export default function AppRouter() {
                     <Route path="categories" element={<CategoriesPage />} />
                     <Route path="merchants" element={<MerchantsPage />} />
                     <Route path="" element={<Navigate to="/spendings" replace />} />
+                    <Route path="summaries" element={<SummariesPage />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />
