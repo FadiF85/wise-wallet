@@ -8,12 +8,12 @@ export type Summary = {
     transactions_count: number;
 };
 
-export type ApiList<T> = T[] | { data: T[] };
+type SummariesResponse = { data: { summary: Summary[] } };
 
 export const summariesApi = {
 
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<ApiList<Summary>> {
+    async listByAccount(accountId: string | number): Promise<SummariesResponse> {
         const { data } = await http.get(`/api/summary/${accountId}`);
         return data;
     },

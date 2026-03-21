@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
 import AuthLayout from "../components/layout/AuthLayout";
 
-import SpendingsPage from "../pages/spendings/SpendingsPage";
+import TransactionsPage from "../pages/spendings/TransactionsPage";
 // @ts-ignore
 import LoginPage from "../pages/auth/LoginPage";
 // @ts-ignore
@@ -47,10 +47,10 @@ export default function AppRouter() {
                         </ProtectedRoute>
                     }
                 >
-                    <Route path="spendings" element={<SpendingsPage />} />
+                    <Route path="transactions" element={<TransactionsPage />} />
                     <Route path="categories" element={<CategoriesPage />} />
                     <Route path="merchants" element={<MerchantsPage />} />
-                    <Route path="" element={<Navigate to="/spendings" replace />} />
+                    <Route path="" element={<Navigate to="/transactions" replace />} />
                     <Route path="summaries" element={<SummariesPage />} />
                 </Route>
 

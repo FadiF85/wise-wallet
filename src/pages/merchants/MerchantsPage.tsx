@@ -4,7 +4,7 @@ import type { NormalizedApiError } from "../../api/http";
 import {Popup} from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
-import {merchantsApi, ApiList, Merchant} from "../../api/resources/merchants.api";
+import {merchantsApi, Merchant} from "../../api/resources/merchants.api";
 import MerchantForm from "./MerchantForm";
 
 export default function MerchantsPage() {
@@ -15,7 +15,7 @@ export default function MerchantsPage() {
     const accountId = 1;
 
     // Store raw API items, loading state, and error
-    const [items, setItems] = useState<ApiList<Merchant>>([]);
+    const [items, setItems] = useState<Merchant[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
 

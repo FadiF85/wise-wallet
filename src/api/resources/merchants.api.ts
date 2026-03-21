@@ -13,17 +13,18 @@ export type MerchantCreatePayload = {
     account_id: number;
 };
 
-export type ApiList<T> = T[] | { data: T[] };
+type MerchantsResponse = { data: { merchants: Merchant[] } };
+
 
 export const merchantsApi = {
-
-    async listByAccount(accountId: string | number) {
+    // @ts-ignore
+    async listByAccount(accountId: string | number): Promise<MerchantsResponse> {
         const { data } = await http.get(`/api/merchants/${accountId}`);
         return data;
     },
 
     // @ts-ignore
-    async create(accountId: string | number, payload: MerchantCreatePayload): Promise<Merchant> {
+    async create(payload: MerchantCreatePayload): Promise<Merchant> {
         const { data } = await http.post(`/api/merchants`, payload);
         return data;
     },

@@ -1,10 +1,10 @@
-import {useEffect, useMemo, useState} from "react";
-import {spendingsApi, Spending, SpendingCreatePayload} from "../../api/resources/spendings.api";
+// @ts-ignore
+import React, {useEffect, useMemo, useState} from "react";
+import {transactionsApi, Transaction, TransactionCreatePayload} from "../../api/resources/transactions.api";
 import type { NormalizedApiError } from "../../api/http";
-import {ApiList, Merchant, merchantsApi} from "../../api/resources/merchants.api";
+import {Merchant, merchantsApi} from "../../api/resources/merchants.api";
 import {formatDateToYMD, normalizeList} from "../../utils/helper-functions";
 import {categoriesApi, Category} from "../../api/resources/categories.api";
-import { Button } from "flowbite-react";
 import { Datepicker } from "flowbite-react";
 import {PaymentMethod, paymentMethodsApi} from "../../api/resources/payment-methods.api";
 
@@ -12,7 +12,7 @@ type Props = {
     accountId: number;
     onCreated?: () => void;
     onUpdated?: () => void;
-    spending?: Spending;
+    transaction?: Transaction;
 };
 
 type FormState = {
@@ -26,7 +26,7 @@ type FormState = {
 };
 
 
-export default function SpendingForm({ accountId, onCreated, onUpdated, spending }: Props) {
+export default function TransactionForm({ accountId, onCreated, onUpdated, transaction }: Props) {
     const emptyForm: FormState = {
         user_id: 0,
         amount: "",
@@ -39,30 +39,30 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
     const [form, setForm] = useState<FormState>(emptyForm);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
-    const [btnText, setBtnText] = useState<string>("Add Spending");
+    const [btnText, setBtnText] = useState<string>("Add Transaction");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
-    const [accountMerchants, setAccountMerchants] = useState<ApiList<Merchant>>([]);
-    const [accountCategories, setAccountCategories] = useState<ApiList<Category>>([]);
-    const [accountPaymentMethods, setAccountPaymentMethods] = useState<ApiList<PaymentMethod>>([]);
+    const [accountMerchants, setAccountMerchants] = useState<Merchant[]>([]);
+    const [accountCategories, setAccountCategories] = useState<Category[]>([]);
+    const [accountPaymentMethods, setAccountPaymentMethods] = useState<PaymentMethod[]>([]);
 
-    const normalizedMerchants = useMemo(() => normalizeList(accountMerchants), [accountMerchants]);
-    const normalizedCategories = useMemo(() => normalizeList(accountCategories), [accountCategories]);
-    const normalizedPaymentMethods = useMemo(() => normalizeList(accountPaymentMethods), [accountPaymentMethods]);
+    const normalizedMerchants = useMemo((): Merchant[] => normalizeList(accountMerchants), [accountMerchants]);
+    const normalizedCategories = useMemo((): Category[] => normalizeList(accountCategories), [accountCategories]);
+    const normalizedPaymentMethods = useMemo((): PaymentMethod[] => normalizeList(accountPaymentMethods), [accountPaymentMethods]);
 
-    // Load spendings when accountId changes
+    // Load Transactions when accountId changes
     useEffect(() => {
-        if (spending) {
-            const spendingFields: FormState = {
-                user_id: spending.user_id,
-                amount: spending.amount.toString(),
-                category_id: spending.category_id.toString(),
-                merchant_id: spending.merchant_id ? spending.merchant_id.toString() : null,
-                payment_method_id: spending.payment_method_id ? spending.payment_method_id.toString() : null,
-                transaction_date: spending.transaction_date ? new Date(spending.transaction_date) : null,
-                note: spending.note
+        if (transaction) {
+            const transactionFields: FormState = {
+                user_id: transaction.user_id,
+                amount: transaction.amount.toString(),
+                category_id: transaction.category_id.toString(),
+                merchant_id: transaction.merchant_id ? transaction.merchant_id.toString() : null,
+                payment_method_id: transaction.payment_method_id ? transaction.payment_method_id.toString() : null,
+                transaction_date: transaction.transaction_date ? new Date(transaction.transaction_date) : null,
+                note: transaction.note
             }
-            setForm((p) => ({...spendingFields}));
-            setBtnText("Update Spending");
+            setForm((p) => ({...transactionFields}));
+            setBtnText("Update Transaction");
             setBtnProcessingText("Updating...");
         } else {
             setForm(emptyForm);
@@ -71,7 +71,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         loadAccountCategories();
         loadAccountMerchants();
         loadAccountPaymentMethods();
-    }, [spending]);
+    }, [transaction]);
 
     function onChange(
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -94,7 +94,7 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
             return;
         }
 
-        const payload: SpendingCreatePayload = {
+        const payload: TransactionCreatePayload = {
             user_id: 1,
             amount: amountNum,
             category_id: Number(form.category_id),
@@ -105,20 +105,20 @@ export default function SpendingForm({ accountId, onCreated, onUpdated, spending
         };
 
         try {
-            if (spending) {
-                await spendingsApi.update(spending.id, payload);
+            if (transaction) {
+                await transactionsApi.update(transaction.id, payload);
                 onUpdated?.();
             } else {
-                await spendingsApi.create(accountId, payload);
+                await transactionsApi.create(payload);
                 onCreated?.();
             }
             setForm({ user_id: 0, amount: "", category_id: "", merchant_id: "", payment_method_id: "", transaction_date: null, note: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
-            if (spending) {
-                setError(err?.normalizedMessage || "Failed to update spending");
+            if (transaction) {
+                setError(err?.normalizedMessage || "Failed to update Transaction");
             } else {
-                setError(err?.normalizedMessage || "Failed to create spending");
+                setError(err?.normalizedMessage || "Failed to create Transaction");
             }
         } finally {
             setSaving(false);

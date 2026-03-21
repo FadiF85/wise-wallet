@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
-import {Summary, ApiList, summariesApi} from "../../api/resources/summaries.api";
-import {Spending} from "../../api/resources/spendings.api";
+import {Summary, summariesApi} from "../../api/resources/summaries.api";
 
 
 export default function SummariesPage() {
@@ -13,18 +12,16 @@ export default function SummariesPage() {
     const accountId = 1;
 
     // Store raw API items, loading state, and error
-    const [items, setItems] = useState<ApiList<Summary>>([]);
+    const [items, setItems] = useState<Summary[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
-    // const [selectedMonth, setSelectedMonth] = useState<number | undefined>();
-    // const [selectedYear, setSelectedYear] = useState<number | undefined>();
     const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
 
-    // Always work with a plain Spending[] in the UI
-    const normalized = useMemo(() => normalizeList(items), [items]);
+    // Always work with a plain Transaction[] in the UI
+    const normalized = useMemo((): Summary[] => normalizeList(items), [items]);
 
-    // Fetch spendings for the current account
+    // Fetch Transactions for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
@@ -43,7 +40,7 @@ export default function SummariesPage() {
         }
     }
 
-    // Load spendings when accountId changes
+    // Load Transactions when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,14 +52,14 @@ export default function SummariesPage() {
         <div>
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Spendings Summary for {formatDate(selectedDate, true, true, false)}</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">Transactions Summary for {formatDate(selectedDate, true, true, false)}</h1>
                 </div>
 
             </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
-                    <h2 className="font-semibold">All Spendings Per Categories</h2>
+                    <h2 className="font-semibold">All Transactions Per Categories</h2>
                     {/* Manual reload */}
                     <button
                         onClick={load}

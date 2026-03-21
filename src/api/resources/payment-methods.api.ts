@@ -13,18 +13,18 @@ export type PaymentMethodCreatePayload = {
     name: string;
 };
 
-export type ApiList<T> = T[] | { data: T[] };
+type PaymentMethodsResponse = { data: { paymentMethods: PaymentMethod[] } };
 
 export const paymentMethodsApi = {
 
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<ApiList<PaymentMethod>> {
+    async listByAccount(accountId: string | number): Promise<PaymentMethodsResponse> {
         const { data } = await http.get(`/api/payment-methods/${accountId}`);
         return data;
     },
 
     // @ts-ignore
-    async create(accountId: string | number, payload: PaymentMethodCreatePayload): Promise<PaymentMethod> {
+    async create(payload: PaymentMethodCreatePayload): Promise<PaymentMethod> {
         const { data } = await http.post(`/api/payment-methods`, payload);
         return data;
     },

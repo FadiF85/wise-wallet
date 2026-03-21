@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { spendingsApi, Spending, ApiList } from "../../api/resources/spendings.api";
+import { transactionsApi, Spending, ApiList } from "../../api/resources/transactions.api";
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
-import SpendingForm from "./SpendingForm";
+import TransactionForm from "./TransactionForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
@@ -38,7 +38,7 @@ export default function OldSpendingsPage() {
         setSelectedSpending(undefined)
 
         try {
-            const data = await spendingsApi.listByAccount(accountId);
+            const data = await transactionsApi.listByAccount(accountId);
             setItems(data.data.spendings);
         } catch (e) {
             const err = e as NormalizedApiError;
@@ -96,7 +96,7 @@ export default function OldSpendingsPage() {
             </div>
 
             <Popup open={isSpendingPopupOpen} onClose={closeSpendingPopup} title="Add Spending">
-                <SpendingForm accountId={accountId} onCreated={closeSpendingPopup} onUpdated={closeSpendingPopup} spending={selectedSpending} />
+                <TransactionForm accountId={accountId} onCreated={closeSpendingPopup} onUpdated={closeSpendingPopup} spending={selectedSpending} />
             </Popup>
 
             <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Spending">

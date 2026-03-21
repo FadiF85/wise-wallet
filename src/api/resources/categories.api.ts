@@ -17,18 +17,18 @@ export type CategoryCreatePayload = {
     budget: number | null;
 };
 
-export type ApiList<T> = T[] | { data: T[] };
+type CategoriesResponse = { data: { categories: Category[] } };
 
 export const categoriesApi = {
 
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<ApiList<Category>> {
+    async listByAccount(accountId: string | number): Promise<CategoriesResponse> {
         const { data } = await http.get(`/api/categories/${accountId}`);
         return data;
     },
 
     // @ts-ignore
-    async create(accountId: string | number, payload: CategoryCreatePayload): Promise<Category> {
+    async create(payload: CategoryCreatePayload): Promise<Category> {
         const { data } = await http.post(`/api/categories`, payload);
         return data;
     },

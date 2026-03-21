@@ -1,7 +1,7 @@
 import { http } from "../http";
 import {Merchant} from "./merchants.api";
 
-export type Spending = {
+export type Transaction = {
     id: number;
     amount: string | number; // backend may return string for decimals
     user_id: number;
@@ -17,7 +17,7 @@ export type Spending = {
     updated_at?: string | null;
 };
 
-export type SpendingCreatePayload = {
+export type TransactionCreatePayload = {
     amount: number;
     user_id: number;
     category_id: number;
@@ -27,30 +27,30 @@ export type SpendingCreatePayload = {
     note: string | null;
 };
 
-export type ApiList<T> = T[] | { data: T[] };
+type TransactionsResponse = { data: { transactions: Transaction[] } };
 
-export const spendingsApi = {
+export const transactionsApi = {
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<ApiList<Spending>> {
-        const { data } = await http.get(`/api/spendings/${accountId}`);
+    async listByAccount(accountId: string | number): Promise<TransactionsResponse> {
+        const { data } = await http.get(`/api/transactions/${accountId}`);
         return data;
     },
 
     // @ts-ignore
-    async create(accountId: string | number, payload: SpendingCreatePayload): Promise<Spending> {
-        const { data } = await http.post(`/api/spendings`, payload);
+    async create(payload: TransactionCreatePayload): Promise<Transaction> {
+        const { data } = await http.post(`/api/transactions`, payload);
         return data;
     },
 
     // @ts-ignore
-    async update(spendingId: number, payload: Partial<SpendingCreatePayload>): Promise<Spending> {
-        const { data } = await http.put(`/api/spendings/${spendingId}`, payload);
+    async update(transactionId: number, payload: Partial<TransactionCreatePayload>): Promise<Transaction> {
+        const { data } = await http.put(`/api/transactions/${transactionId}`, payload);
         return data;
     },
 
     // @ts-ignore
-    async delete(spendingId: number): Promise<{ success?: boolean } | any> {
-        const { data } = await http.delete(`/api/spendings/${spendingId}`);
+    async delete(transactionId: number): Promise<{ success?: boolean } | any> {
+        const { data } = await http.delete(`/api/transactions/${transactionId}`);
         return data;
     },
 };

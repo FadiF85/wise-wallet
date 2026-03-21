@@ -5,26 +5,26 @@
 
 html, body, #root { height: 100%; }
 
-.desktop-spendings {
+.desktop-transactions {
     display: none;
 }
 
 @media screen and (min-width: 900px) {
-    .mobile-spendings {
+    .mobile-transactions {
         display: none;
     }
 
-    .desktop-spendings {
+    .desktop-transactions {
         display: table;
     }
 }
 
-.accordion-title.spendings {
+.accordion-title.transactions {
     display: flex;
     justify-content: space-between;
     width: 100%;
 }
-.accordion-title.spendings .left-col {
+.accordion-title.transactions .left-col {
     width: 90%;
     display: flex;
     align-items: center;
@@ -32,14 +32,14 @@ html, body, #root { height: 100%; }
     position: relative;
     padding: 8px 0 8px 32px;
 }
-.accordion-title.spendings .item, .accordion-content .item {
+.accordion-title.transactions .item, .accordion-content .item {
     font-size: 12px;
     min-width: 48%;
 }
-.accordion-title.spendings .item .item-label, .accordion-content.spendings .item .item-label {
+.accordion-title.transactions .item .item-label, .accordion-content.transactions .item .item-label {
     font-weight: 700;
 }
-.accordion-title.spendings .item.index, .accordion-content.spendings .item.index {
+.accordion-title.transactions .item.index, .accordion-content.transactions .item.index {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -54,13 +54,13 @@ html, body, #root { height: 100%; }
     justify-content: center;
     font-size: 10px;
 }
-.accordion-title.spendings .right-col {
+.accordion-title.transactions .right-col {
     display: flex;
     gap: 10px;
     align-items: center;
     padding-right: 8px;
 }
-.accordion-content.spendings {
+.accordion-content.transactions {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -68,6 +68,6 @@ html, body, #root { height: 100%; }
     padding: 8px 0 8px 32px;
     width: calc(90% - 22px);
 }
-.accordion-content.spendings .item {
+.accordion-content.transactions .item {
     margin-bottom: 5px;
 }

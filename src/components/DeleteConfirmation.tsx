@@ -1,7 +1,7 @@
 // components/Popup.tsx
 // @ts-ignore
 import React, {useEffect, useState} from "react";
-import {spendingsApi} from "../api/resources/spendings.api";
+import {transactionsApi} from "../api/resources/transactions.api";
 import type {NormalizedApiError} from "../api/http";
 import {categoriesApi} from "../api/resources/categories.api";
 import {merchantsApi} from "../api/resources/merchants.api";
@@ -28,7 +28,7 @@ export function DeleteConfirmation({ objId, objType, onConfirm, onCancel }: Prop
 
         try {
             if (objType === "spending") {
-                await spendingsApi.delete(objId);
+                await transactionsApi.delete(objId);
             } else if (objType === "category") {
                 await categoriesApi.delete(objId);
             } else if (objType === "merchant") {

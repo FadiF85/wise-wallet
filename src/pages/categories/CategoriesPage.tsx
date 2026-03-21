@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { categoriesApi, Category, ApiList } from "../../api/resources/categories.api";
+import { categoriesApi, Category } from "../../api/resources/categories.api";
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import {Popup} from "../../components/Popup";
@@ -15,7 +15,7 @@ export default function CategoriesPage() {
     const accountId = 1;
 
     // Store raw API items, loading state, and error
-    const [items, setItems] = useState<ApiList<Category>>([]);
+    const [items, setItems] = useState<Category[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
 
@@ -26,7 +26,7 @@ export default function CategoriesPage() {
     // Actions related
     const [selectedCategory, setSelectedCategory] = useState<Category | undefined>();
 
-    const normalized = useMemo(() => normalizeList(items), [items]);
+    const normalized = useMemo((): Category[] => normalizeList(items), [items]);
 
     // Fetch categories for the current account
     // @ts-ignore

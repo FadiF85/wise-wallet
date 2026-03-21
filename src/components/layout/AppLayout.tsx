@@ -48,7 +48,7 @@ export default function AppLayout() {
                     </div>
                     <NavbarCollapse className="justify-end">
                         <NavbarLink className="text-slate-900 md:font-semibold" href="/summaries">Summaries</NavbarLink>
-                        <NavbarLink className="text-slate-900 md:font-semibold" href="/spendings">Spendings</NavbarLink>
+                        <NavbarLink className="text-slate-900 md:font-semibold" href="/transactions">Transactions</NavbarLink>
                         <NavbarLink className="text-slate-900 md:font-semibold" href="/categories">Categories</NavbarLink>
                         <NavbarLink className="text-slate-900 border-b-0 md:font-semibold" href="/merchants">Merchants</NavbarLink>
                     </NavbarCollapse>

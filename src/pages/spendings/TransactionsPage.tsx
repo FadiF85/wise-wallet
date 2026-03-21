@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
-import { spendingsApi, Spending, ApiList } from "../../api/resources/spendings.api";
+import { transactionsApi, Transaction } from "../../api/resources/transactions.api";
 import { normalizeList } from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
-import SpendingForm from "./SpendingForm";
+import TransactionForm from "./TransactionForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 import {MyAccordion} from "../../components/Accordion";
 
-export default function SpendingsPage() {
+export default function TransactionsPage() {
     /*
     To be updated later..
     It should be stored in the context state upon login
@@ -17,50 +16,50 @@ export default function SpendingsPage() {
     const accountId = 1;
 
     // Store raw API items, loading state, and error
-    const [items, setItems] = useState<ApiList<Spending>>([]);
+    const [items, setItems] = useState<Transaction[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
     // Popup related variables
-    const [isSpendingPopupOpen, setIsSpendingPopupOpen] = useState(false);
+    const [isTransactionPopupOpen, setIsTransactionPopupOpen] = useState(false);
     const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
     // Actions related
-    const [selectedSpending, setSelectedSpending] = useState<Spending | undefined>();
+    const [selectedTransaction, setSelectedTransaction] = useState<Transaction | undefined>();
 
-    // Always work with a plain Spending[] in the UI
-    const normalized = useMemo(() => normalizeList(items), [items]);
+    // Always work with a plain Transaction[] in the UI
+    const normalized = useMemo((): Transaction[] => normalizeList(items), [items]);
 
-    // Fetch spendings for the current account
+    // Fetch Transactions for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
 
         setLoading(true);
         setError("");
-        setSelectedSpending(undefined)
+        setSelectedTransaction(undefined)
 
         try {
-            const data = await spendingsApi.listByAccount(accountId);
-            setItems(data.data.spendings);
+            const data = await transactionsApi.listByAccount(accountId);
+            setItems(data.data.transactions);
         } catch (e) {
             const err = e as NormalizedApiError;
-            setError(err?.normalizedMessage || "Failed to load spendings");
+            setError(err?.normalizedMessage || "Failed to load Transactions");
         } finally {
             setLoading(false);
         }
     }
 
-    // Load spendings when accountId changes
+    // Load Transactions when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [accountId]);
 
-    function openSpendingPopup() {
-        setIsSpendingPopupOpen(true);
+    function openTransactionPopup() {
+        setIsTransactionPopupOpen(true);
     }
 
-    function closeSpendingPopup() {
-        setIsSpendingPopupOpen(false);
+    function closeTransactionPopup() {
+        setIsTransactionPopupOpen(false);
         load();
     }
 
@@ -69,14 +68,14 @@ export default function SpendingsPage() {
         load();
     }
 
-    function editSpending(spending: Spending) {
-        setIsSpendingPopupOpen(true);
-        setSelectedSpending(spending);
+    function editTransaction(Transaction: Transaction) {
+        setIsTransactionPopupOpen(true);
+        setSelectedTransaction(Transaction);
     }
 
-    function deleteSpending(spending: Spending) {
+    function deleteTransaction(Transaction: Transaction) {
         setIsDeletePopupOpen(true);
-        setSelectedSpending(spending);
+        setSelectedTransaction(Transaction);
     }
 
     // @ts-ignore
@@ -85,28 +84,28 @@ export default function SpendingsPage() {
         <div>
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Spendings</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">Transactions</h1>
                     <p className="text-slate-600 text-sm">
                         Account ID: <span className="font-medium">{accountId}</span>
                     </p>
                 </div>
 
-                <button onClick={openSpendingPopup} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
-                    Add Spending
+                <button onClick={openTransactionPopup} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
+                    Add Transaction
                 </button>
             </div>
 
-            <Popup open={isSpendingPopupOpen} onClose={closeSpendingPopup} title="Add Spending">
-                <SpendingForm accountId={accountId} onCreated={closeSpendingPopup} onUpdated={closeSpendingPopup} spending={selectedSpending} />
+            <Popup open={isTransactionPopupOpen} onClose={closeTransactionPopup} title="Add Transaction">
+                <TransactionForm accountId={accountId} onCreated={closeTransactionPopup} onUpdated={closeTransactionPopup} transaction={selectedTransaction} />
             </Popup>
 
-            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Spending">
-                <DeleteConfirmation objId={selectedSpending?.id} objType="spending" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
+            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Transaction">
+                <DeleteConfirmation objId={selectedTransaction?.id} objType="Transaction" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
             </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
-                    <h2 className="font-semibold">All Spendings</h2>
+                    <h2 className="font-semibold">All Transactions</h2>
                     {/* Manual reload */}
                     <button
                         onClick={load}
@@ -122,13 +121,13 @@ export default function SpendingsPage() {
                 ) : loading ? (
                     <div className="p-4 text-sm text-slate-600">Loading…</div>
                 ) : normalized.length === 0 ? (
-                    <div className="p-4 text-sm text-slate-600">No spendings yet.</div>
+                    <div className="p-4 text-sm text-slate-600">No Transactions yet.</div>
                 ) : (
                     <div className="overflow-x-auto">
-                        <div className="mobile-spendings">
+                        <div className="mobile-transactions">
                             {normalized.map((a, i) => (
                                 <MyAccordion key={i}
-                                             title={<div className="accordion-title spendings">
+                                             title={<div className="accordion-title transactions">
                                                  <div className="left-col">
                                                      <div className="item index">
                                                          <div className="item-label">{i + 1}</div>
@@ -144,13 +143,13 @@ export default function SpendingsPage() {
                                                  </div>
 
                                                  <div className="right-col">
-                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editSpending(a)} />
-                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteSpending(a)} />
+                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editTransaction(a)} />
+                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteTransaction(a)} />
                                                  </div>
                                              </div>}
 
                                              body={
-                                                 <div className="accordion-content spendings">
+                                                 <div className="accordion-content transactions">
                                                      <div className="item">
                                                          <div className="item-label">Merchant:</div>
                                                          <div className="item-content">{a.merchant ?? "-"}</div>
@@ -176,7 +175,7 @@ export default function SpendingsPage() {
                             ))}
                         </div>
 
-                        <table className="min-w-full text-sm desktop-spendings">
+                        <table className="min-w-full text-sm desktop-transactions">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
                                 <th className="px-4 py-3 w-1/12">Amount</th>
@@ -199,8 +198,8 @@ export default function SpendingsPage() {
                                     <td className="px-4 py-3">{a.note ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editSpending(a)} />
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteSpending(a)} />
+                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editTransaction(a)} />
+                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteTransaction(a)} />
                                     </td>
                                 </tr>
                             ))}
