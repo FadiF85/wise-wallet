@@ -1,4 +1,5 @@
-import {useEffect, useState} from "react";
+// @ts-ignore
+import React, {useEffect, useState} from "react";
 import {categoriesApi, Category, CategoryCreatePayload} from "../../api/resources/categories.api";
 import type { NormalizedApiError } from "../../api/http";
 
@@ -15,6 +16,7 @@ type FormState = {
     title: string;
     budget: string;
     type: string;
+    frequency: string;
 };
 
 export default function CategoryForm({ accountId, onCreated, onUpdated, category }: Props) {
@@ -23,32 +25,37 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
         title: "",
         budget: "",
         type: "",
+        frequency: "",
     }
     const [form, setForm] = useState<FormState>(emptyForm);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [btnText, setBtnText] = useState<string>("Add Category");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
+    const [showBudgetInput, setShowBudgetInput] = useState<boolean>(true);
 
-    const categoryTypes: [string, string] = ["Monthly", "Yearly"];
+    const categoryFrequencies: string[] = ["Monthly", "Yearly"];
+    const categoryTypes: string[] = ["Expense", "Income", "Bill", "Subscription"];
 
     // Load spendings when accountId changes
     useEffect(() => {
-        console.log("category exists!!!", category);
-
         if (category) {
             const categoryFields: FormState = {
                 account_id: category.account_id,
                 title: category.title,
                 budget: category.budget.toString(),
-                type: category.type
+                type: category.type,
+                frequency: category.frequency
             }
             setForm((p) => ({...categoryFields}));
+
+            if (category.type === "Income") {
+                setShowBudgetInput(false);
+            }
 
             setBtnText("Update Category");
             setBtnProcessingText("Updating...");
         } else {
-            console.log("here.....", emptyForm)
             setForm(emptyForm);
         }
     }, [category]);
@@ -57,6 +64,14 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
         e: React.ChangeEvent<HTMLInputElement>
     ) {
         const { name, value } = e.target;
+
+        // Form's conditionals
+        if (e.target.name === "type" && e.target.value === "Income") {
+            setShowBudgetInput(false);
+        } else if (e.target.name === "type" && e.target.value !== "Income") {
+            setShowBudgetInput(true);
+        }
+
         setForm((p) => ({ ...p, [name]: value }));
     }
 
@@ -68,7 +83,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
 
         const budgetNum = Number(form.budget);
         // @ts-ignore
-        if (!Number.isFinite(budgetNum) || budgetNum <= 0) {
+        if ((!Number.isFinite(budgetNum) || budgetNum <= 0) && form.type !== "Income") {
             setSaving(false);
             setError("Budget must be a number greater than 0.");
             return;
@@ -79,6 +94,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
             budget: budgetNum,
             title: form.title,
             type: form.type,
+            frequency: form.frequency,
         };
 
         try {
@@ -86,10 +102,10 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
                 await categoriesApi.update(category.id, payload);
                 onUpdated?.();
             } else {
-                await categoriesApi.create(accountId, payload);
+                await categoriesApi.create(payload);
                 onCreated?.();
             }
-            setForm({ account_id: 0, title: "", budget: "", type: "" });
+            setForm({ account_id: 0, title: "", budget: "", type: "", frequency: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
             if (category) {
@@ -103,7 +119,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
     }
 
     return (
-        <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-3 md:w-full">
+        <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-3 md:w-full">
             <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Title</label>
                 <input
@@ -128,21 +144,36 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Budget</label>
-                <input
-                    name="budget"
-                    value={form.budget}
-                    onChange={onChange}
-                    type="number"
-                    step="0.01"
-                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
-                    placeholder="0.00"
-                />
+                <label className="block text-xs font-medium text-slate-700 mb-1">Frequency</label>
+                <select name="frequency" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                        value={form.frequency} onChange={onChange}>
+                    <option value="">Select Frequency</option>
+                    {categoryFrequencies.map((f, i) => (
+                        <option key={i} value={f}>{f}</option>
+                    ))}
+                </select>
             </div>
 
-            {error ? <div className="md:col-span-4 text-sm text-red-600">{error}</div> : null}
+            <div>
+                {showBudgetInput && (
+                    <>
+                        <label className="block text-xs font-medium text-slate-700 mb-1">Budget</label>
+                        <input
+                            name="budget"
+                            value={form.budget}
+                            onChange={onChange}
+                            type="number"
+                            step="0.01"
+                            className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
+                            placeholder="0.00"
+                        />
+                    </>
+                )}
+            </div>
 
-            <div className="md:col-span-4 flex justify-end">
+            {error ? <div className="md:col-span-2 text-sm text-red-600">{error}</div> : null}
+
+            <div className="md:col-span-2 flex justify-end">
                 <button disabled={saving}
                         className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm disabled:opacity-60">
                     {saving ? btnProcessingText : btnText}

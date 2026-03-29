@@ -4,6 +4,7 @@ export type Category = {
     id: number;
     title: string;
     type: string;
+    frequency: string;
     budget: string | number; // backend may return string for decimals
     account_id: number;
     created_at?: string | null;
@@ -14,6 +15,7 @@ export type CategoryCreatePayload = {
     account_id: number;
     title: string;
     type: string;
+    frequency: string;
     budget: number | null;
 };
 

@@ -121,9 +121,10 @@ export default function CategoriesPage() {
                             <tr className="text-left">
                                 <th className="px-4 py-3 w-0/12">#</th>
                                 <th className="px-4 py-3 w-4/12">Title</th>
-                                <th className="px-4 py-3 w-4/12">Budget</th>
-                                <th className="px-4 py-3 w-3/12">Type</th>
-                                <th className="px-4 py-3 w-1/12">Actions</th>
+                                <th className="px-4 py-3 w-2/12">Budget</th>
+                                <th className="px-4 py-3 w-2/12">Type</th>
+                                <th className="px-4 py-3 w-2/12">Frequency</th>
+                                <th className="px-4 py-3 w-2/12">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
@@ -131,8 +132,9 @@ export default function CategoriesPage() {
                                 <tr key={c.id} className="text-slate-800">
                                     <td className="px-4 py-3">{i + 1}</td>
                                     <td className="px-4 py-3">{c.title}</td>
-                                    <td className="px-4 py-3">${c.budget ?? "-"}</td>
+                                    <td className="px-4 py-3">{(c.budget && c.budget !== 0) ? `$${c.budget}` : "-"}</td>
                                     <td className="px-4 py-3">{c.type ?? "-"}</td>
+                                    <td className="px-4 py-3">{c.frequency ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
                                         <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editCategory(c)} />
