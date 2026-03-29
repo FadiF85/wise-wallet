@@ -30,7 +30,7 @@ html, body, #root { height: 100%; }
     align-items: center;
     justify-content: space-between;
     position: relative;
-    padding: 8px 0 8px 32px;
+    padding: 8px 0 8px 30px;
 }
 .accordion-title.transactions .item, .accordion-content .item {
     font-size: 12px;
@@ -56,18 +56,27 @@ html, body, #root { height: 100%; }
 }
 .accordion-title.transactions .right-col {
     display: flex;
-    gap: 10px;
+    gap: 5px;
     align-items: center;
-    padding-right: 8px;
+    padding-right: 5px;
 }
 .accordion-content.transactions {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    padding: 8px 0 8px 32px;
-    width: calc(90% - 22px);
+    padding: 8px 10px;
 }
 .accordion-content.transactions .item {
     margin-bottom: 5px;
+}
+
+.index.green, .accordion-title.transactions .item.index.green {
+    background-color: #497d00;
+}
+.index.red, .accordion-title.transactions .item.index.red {
+    background-color: #ef4444;
+}
+.index.orange, .accordion-title.transactions .item.orange {
+    background-color: #fdba74;
 }

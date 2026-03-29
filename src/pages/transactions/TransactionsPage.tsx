@@ -78,6 +78,16 @@ export default function TransactionsPage() {
         setSelectedTransaction(Transaction);
     }
 
+    function getIndexClass(transaction: Transaction) {
+        if (transaction.type === "Income") {
+            return "green";
+        } else if (transaction.type === "Bill" || transaction.type === "Subscription") {
+            return "orange";
+        } else {
+            return "red";
+        }
+    }
+
     // @ts-ignore
     // @ts-ignore
     return (
@@ -129,7 +139,7 @@ export default function TransactionsPage() {
                                 <MyAccordion key={i}
                                              title={<div className="accordion-title transactions">
                                                  <div className="left-col">
-                                                     <div className="item index">
+                                                     <div className={`item index ${getIndexClass(a)}`}>
                                                          <div className="item-label">{i + 1}</div>
                                                      </div>
                                                      <div className="item">
@@ -178,19 +188,23 @@ export default function TransactionsPage() {
                         <table className="min-w-full text-sm desktop-transactions">
                             <thead className="bg-slate-50 text-slate-700">
                             <tr className="text-left">
+                                <th className="px-4 py-3 w-0/12 text-center">#</th>
                                 <th className="px-4 py-3 w-1/12">Amount</th>
+                                <th className="px-4 py-3 w-1/12">Type</th>
                                 <th className="px-4 py-3 w-2/12">Category</th>
                                 <th className="px-4 py-3 w-2/12">Merchant</th>
                                 <th className="px-4 py-3 w-1/12">Date</th>
                                 <th className="px-4 py-3 w-2/12">Payment Method</th>
-                                <th className="px-4 py-3">Note</th>
+                                <th className="px-4 py-3 w-2/12">Note</th>
                                 <th className="px-4 py-3 w-1/12">Actions</th>
                             </tr>
                             </thead>
                             <tbody className="divide-y">
                             {normalized.map((a, i) => (
                                 <tr key={a.id} className="text-slate-800">
+                                    <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i+1}</td>
                                     <td className="px-4 py-3">${a.amount}</td>
+                                    <td className="px-4 py-3">{a.type}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.merchant ?? "-"}</td>
                                     <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
