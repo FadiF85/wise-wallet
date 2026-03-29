@@ -27,7 +27,7 @@ export function DeleteConfirmation({ objId, objType, onConfirm, onCancel }: Prop
         setError("");
 
         try {
-            if (objType === "spending") {
+            if (objType === "transaction") {
                 await transactionsApi.delete(objId);
             } else if (objType === "category") {
                 await categoriesApi.delete(objId);

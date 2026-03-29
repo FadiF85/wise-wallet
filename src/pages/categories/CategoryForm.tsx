@@ -37,7 +37,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
     const categoryFrequencies: string[] = ["Monthly", "Yearly"];
     const categoryTypes: string[] = ["Expense", "Income", "Bill", "Subscription"];
 
-    // Load spendings when accountId changes
+    // Load transactions when accountId changes
     useEffect(() => {
         if (category) {
             const categoryFields: FormState = {

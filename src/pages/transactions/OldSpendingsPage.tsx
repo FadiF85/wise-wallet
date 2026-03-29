@@ -28,7 +28,7 @@ export default function OldSpendingsPage() {
     // Always work with a plain Spending[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
 
-    // Fetch spendings for the current account
+    // Fetch transactions for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
@@ -42,13 +42,13 @@ export default function OldSpendingsPage() {
             setItems(data.data.spendings);
         } catch (e) {
             const err = e as NormalizedApiError;
-            setError(err?.normalizedMessage || "Failed to load spendings");
+            setError(err?.normalizedMessage || "Failed to load transactions");
         } finally {
             setLoading(false);
         }
     }
 
-    // Load spendings when accountId changes
+    // Load transactions when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps

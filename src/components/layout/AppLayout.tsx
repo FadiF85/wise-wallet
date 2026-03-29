@@ -23,7 +23,7 @@ export default function AppLayout() {
                 {/*    </Link>*/}
 
                 {/*    <div className="flex items-center justify-between gap-6">*/}
-                {/*        <Link to="/spendings" className="text-slate-900">*/}
+                {/*        <Link to="/transactions" className="text-slate-900">*/}
                 {/*            Spendings*/}
                 {/*        </Link>*/}
                 {/*        <Link to="/categories" className="text-slate-900">*/}

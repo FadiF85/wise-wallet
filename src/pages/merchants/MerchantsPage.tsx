@@ -29,7 +29,7 @@ export default function MerchantsPage() {
     // Always work with a plain Spending[] in the UI
     const normalized = useMemo(() => normalizeList(items), [items]);
 
-    // Fetch spendings for the current account
+    // Fetch transactions for the current account
     // @ts-ignore
     async function load() {
         if (!accountId) return;
@@ -49,7 +49,7 @@ export default function MerchantsPage() {
         }
     }
 
-    // Load spendings when accountId changes
+    // Load transactions when accountId changes
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps

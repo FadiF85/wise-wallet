@@ -100,7 +100,7 @@ export default function TransactionsPage() {
             </Popup>
 
             <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Transaction">
-                <DeleteConfirmation objId={selectedTransaction?.id} objType="Transaction" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
+                <DeleteConfirmation objId={selectedTransaction?.id} objType="transaction" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
             </Popup>
 
             <div className="bg-white border rounded-xl overflow-hidden">

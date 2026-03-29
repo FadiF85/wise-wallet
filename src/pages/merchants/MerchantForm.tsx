@@ -25,7 +25,7 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
     const [btnText, setBtnText] = useState<string>("Add Merchant");
     const [btnProcessingText, setBtnProcessingText] = useState<string>("Saving...");
 
-    // Load spendings when accountId changes
+    // Load transactions when accountId changes
     useEffect(() => {
 
         if (merchant) {

@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
 import AuthLayout from "../components/layout/AuthLayout";
 
-import TransactionsPage from "../pages/spendings/TransactionsPage";
+import TransactionsPage from "../pages/transactions/TransactionsPage";
 // @ts-ignore
 import LoginPage from "../pages/auth/LoginPage";
 // @ts-ignore

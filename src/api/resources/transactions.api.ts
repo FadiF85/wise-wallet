@@ -4,6 +4,7 @@ import {Merchant} from "./merchants.api";
 export type Transaction = {
     id: number;
     amount: string | number; // backend may return string for decimals
+    type: string;
     user_id: number;
     category_id: number;
     category: string;
@@ -19,6 +20,7 @@ export type Transaction = {
 
 export type TransactionCreatePayload = {
     amount: number;
+    type: string;
     user_id: number;
     category_id: number;
     merchant_id: number | null;
