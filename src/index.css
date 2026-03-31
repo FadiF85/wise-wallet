@@ -28,15 +28,33 @@ html, body, #root { height: 100%; }
     width: 90%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 20px;
     position: relative;
-    padding: 8px 0 8px 30px;
+    padding: 8px 10px 8px 30px;
 }
 .accordion-title.transactions .item, .accordion-content .item {
     font-size: 12px;
     min-width: 48%;
 }
+.accordion-content .item.notes {
+    min-width: 100%;
+}
 .accordion-title.transactions .item .item-label, .accordion-content.transactions .item .item-label {
+    font-weight: 700;
+}
+/*.accordion-title.transactions .item {*/
+/*    border: 1px solid black;*/
+/*}*/
+.accordion-title.transactions .amount {
+    font-size: 18px;
+    font-weight: 700;
+}
+.accordion-title.transactions .date {
+    font-style: italic;
+    color: #0f172a;
+    font-size: 11px;
+}
+.accordion-title.transactions .category {
     font-weight: 700;
 }
 .accordion-title.transactions .item.index, .accordion-content.transactions .item.index {

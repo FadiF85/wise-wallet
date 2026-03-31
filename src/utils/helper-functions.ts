@@ -1,14 +1,7 @@
-import type { ApiList } from "../api/resources/transactions.api";
 
-export function normalizeList<T>(input: ApiList<T>): T[] {
-    // 1. If the value already is an array, just use it as-is
+export function normalizeList<T>( input: T[] | { data: T[] } ): T[] {
     if (Array.isArray(input)) return input;
-
-    // 2. Otherwise, if it has a `.data` property that is an array,
-    //    return that array
     if (input && Array.isArray((input as any).data)) return (input as any).data;
-
-    // 3. Fallback: if neither is true, use an empty array
     return [];
 }
 

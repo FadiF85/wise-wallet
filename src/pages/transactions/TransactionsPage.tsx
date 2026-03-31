@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { transactionsApi, Transaction } from "../../api/resources/transactions.api";
-import { normalizeList } from "../../utils/helper-functions";
+import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import TransactionForm from "./TransactionForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 import {MyAccordion} from "../../components/Accordion";
+import {getFormattedDate} from "flowbite-react/dist/components/Datepicker/helpers";
 
 export default function TransactionsPage() {
     /*
@@ -39,7 +40,11 @@ export default function TransactionsPage() {
 
         try {
             const data = await transactionsApi.listByAccount(accountId);
-            setItems(data.data.transactions);
+            let mappedTransactions: Transaction[] = data.data.transactions.map(t => {
+                let transactionDate = new Date(t.transaction_date);
+                return {...t, transaction_date: formatDate(transactionDate, true, true, true)};
+            });
+            setItems(mappedTransactions);
         } catch (e) {
             const err = e as NormalizedApiError;
             setError(err?.normalizedMessage || "Failed to load Transactions");
@@ -142,19 +147,18 @@ export default function TransactionsPage() {
                                                      <div className={`item index ${getIndexClass(a)}`}>
                                                          <div className="item-label">{i + 1}</div>
                                                      </div>
-                                                     <div className="item">
-                                                         <div className="item-label">Amount: </div>
-                                                         <div className="item-content">${a.amount}</div>
-                                                     </div>
-                                                     <div className="item">
-                                                         <div className="item-label">Category: </div>
-                                                         <div className="item-content">{a.category}</div>
+                                                     <div className="item amount">${a.amount}</div>
+                                                     <div className="category-and-date">
+                                                         <div className="item category">{a.category}</div>
+                                                         <div className="item date">{a.transaction_date ?? "-"}</div>
                                                      </div>
                                                  </div>
 
                                                  <div className="right-col">
-                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editTransaction(a)} />
-                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteTransaction(a)} />
+                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer"
+                                                                 onClick={() => editTransaction(a)}/>
+                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer"
+                                                                onClick={() => deleteTransaction(a)}/>
                                                  </div>
                                              </div>}
 
@@ -170,12 +174,7 @@ export default function TransactionsPage() {
                                                          <div className="item-content">{a.payment_method ?? "-"}</div>
                                                      </div>
 
-                                                     <div className="item">
-                                                         <div className="item-label">Date:</div>
-                                                         <div className="item-content">{a.transaction_date ?? "-"}</div>
-                                                     </div>
-
-                                                     <div className="item">
+                                                     <div className="item notes">
                                                          <div className="item-label">Notes:</div>
                                                          <div className="item-content">{a.note ?? "-"}</div>
                                                      </div>
@@ -190,10 +189,9 @@ export default function TransactionsPage() {
                             <tr className="text-left">
                                 <th className="px-4 py-3 w-0/12 text-center">#</th>
                                 <th className="px-4 py-3 w-1/12">Amount</th>
-                                <th className="px-4 py-3 w-1/12">Type</th>
                                 <th className="px-4 py-3 w-2/12">Category</th>
                                 <th className="px-4 py-3 w-2/12">Merchant</th>
-                                <th className="px-4 py-3 w-1/12">Date</th>
+                                <th className="px-4 py-3 w-2/12">Date</th>
                                 <th className="px-4 py-3 w-2/12">Payment Method</th>
                                 <th className="px-4 py-3 w-2/12">Note</th>
                                 <th className="px-4 py-3 w-1/12">Actions</th>
@@ -204,7 +202,6 @@ export default function TransactionsPage() {
                                 <tr key={a.id} className="text-slate-800">
                                     <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i+1}</td>
                                     <td className="px-4 py-3">${a.amount}</td>
-                                    <td className="px-4 py-3">{a.type}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.merchant ?? "-"}</td>
                                     <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
