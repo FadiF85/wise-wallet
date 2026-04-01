@@ -17,6 +17,10 @@ export default function SummariesPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
     const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+    const [totalExpenses, setTotalExpenses] = useState<number>(0);
+    const [totalIncome, setTotalIncome] = useState<number>(0);
+    const [totalBills, setTotalBills] = useState<number>(0);
+    const [totalSubscriptions, setTotalSubscriptions] = useState<number>(0);
 
 
     // Always work with a plain Transaction[] in the UI
@@ -33,6 +37,40 @@ export default function SummariesPage() {
         try {
             const data = await summariesApi.listByAccount(accountId);
             setItems(data.data.summary);
+
+            // Get the totals
+            let income = data.data.summary.reduce((accumulator, currentValue) => {
+                if (currentValue.type === "Income") {
+                    return accumulator + Number(currentValue.total_spent);
+                }
+                return accumulator;
+            }, 0.00);
+            setTotalIncome(income);
+
+            let expenses = data.data.summary.reduce((accumulator, currentValue) => {
+                if (currentValue.type === "Expense") {
+                    return accumulator + Number(currentValue.total_spent);
+                }
+                return accumulator;
+            }, 0.00);
+            setTotalExpenses(expenses);
+
+            let bills = data.data.summary.reduce((accumulator, currentValue) => {
+                if (currentValue.type === "Bill") {
+                    return accumulator + Number(currentValue.total_spent);
+                }
+                return accumulator;
+            }, 0.00);
+            setTotalBills(bills);
+
+            let subscriptions = data.data.summary.reduce((accumulator, currentValue) => {
+                if (currentValue.type === "Subscription") {
+                    return accumulator + Number(currentValue.total_spent);
+                }
+                return accumulator;
+            }, 0.00);
+            setTotalSubscriptions(subscriptions);
+
         } catch (e) {
             const err = e as NormalizedApiError;
             setError(err?.normalizedMessage || "Failed to load summaries");
@@ -90,9 +128,50 @@ export default function SummariesPage() {
                     <div className="p-4 text-sm text-slate-600">No merchants yet.</div>
                 ) : (
                     <>
+                        <div className="mb-2">
+                            {totalIncome > 0 && (
+                                <div
+                                    className="green-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
+                                    <div>Total Income:</div>
+                                    <div>${totalIncome.toFixed(2)}</div>
+                                </div>
+                            )}
+
+                            {totalExpenses > 0 && (
+                                <div
+                                    className="red-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
+                                    <div>Total Expenses:</div>
+                                    <div>${totalExpenses.toFixed(2)}</div>
+                                </div>
+                            )}
+
+                            {totalBills > 0 && (
+                                <div
+                                    className="orange-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
+                                    <div>Total Bills:</div>
+                                    <div>${totalBills.toFixed(2)}</div>
+                                </div>
+                            )}
+
+                            {totalSubscriptions > 0 && (
+                                <div
+                                    className="orange-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
+                                    <div>Total Subscriptions:</div>
+                                    <div>${totalSubscriptions.toFixed(2)}</div>
+                                </div>
+                            )}
+
+                            <div
+                                className="green-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
+                                <div>Total:</div>
+                                <div>${`${(totalIncome - - totalExpenses - totalBills - totalSubscriptions).toFixed(2)}`}</div>
+                            </div>
+                        </div>
+
+
                         <div className="mobile-summaries">
                             {normalized.map((s, i) => (
-                                <SummaryCard index={i} summary={s} key={s.id} />
+                                <SummaryCard index={i} summary={s} key={s.id}/>
                             ))}
                         </div>
 
@@ -116,7 +195,7 @@ export default function SummariesPage() {
                                         <td className="px-4 py-3">{s.budget ? `$${s.budget}` : '-'}</td>
                                         <td className="px-4 py-3">${s.total_spent}</td>
                                         <td className={`px-4 py-3 ${s.total_spent > s.budget ? 'text-red-600' : 'text-green-600'}`}>
-                                            { s.budget ? `${((s.total_spent / s.budget) * 100).toFixed(2)}%` : ''}
+                                            {s.budget ? `${((s.total_spent / s.budget) * 100).toFixed(2)}%` : ''}
                                         </td>
                                         <td className="px-4 py-3">{s.transactions_count}</td>
                                     </tr>
