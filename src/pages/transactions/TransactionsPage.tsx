@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import { transactionsApi, Transaction } from "../../api/resources/transactions.api";
+// @ts-ignore
+import React, { useEffect, useMemo, useState } from "react";
+import {transactionsApi, Transaction, TransactionGetPayload} from "../../api/resources/transactions.api";
 import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import TransactionForm from "./TransactionForm";
@@ -15,6 +16,9 @@ export default function TransactionsPage() {
     It should be stored in the context state upon login
      */
     const accountId = 1;
+    const currentDate = new Date();
+    const defaultMonth = currentDate.getMonth() + 1;
+    const defaultYear = currentDate.getFullYear();
 
     // Store raw API items, loading state, and error
     const [items, setItems] = useState<Transaction[]>([]);
@@ -25,6 +29,9 @@ export default function TransactionsPage() {
     const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
     // Actions related
     const [selectedTransaction, setSelectedTransaction] = useState<Transaction | undefined>();
+    // Filtration related
+    const [currentMonth, setCurrentMonth] = useState<number>(defaultMonth);
+    const [currentYear, setCurrentYear] = useState<number>(defaultYear);
 
     // Always work with a plain Transaction[] in the UI
     const normalized = useMemo((): Transaction[] => normalizeList(items), [items]);
@@ -39,9 +46,14 @@ export default function TransactionsPage() {
         setSelectedTransaction(undefined)
 
         try {
-            const data = await transactionsApi.listByAccount(accountId);
+            const payload: TransactionGetPayload = {
+                account_id: 1,
+                year: currentYear,
+                month: currentMonth
+            };
+            const data = await transactionsApi.listByAccount(payload);
             let mappedTransactions: Transaction[] = data.data.transactions.map(t => {
-                let transactionDate = new Date(t.transaction_date);
+                let transactionDate = new Date(`${t.transaction_date}T00:00:00`);
                 return {...t, transaction_date: formatDate(transactionDate, true, true, true)};
             });
             setItems(mappedTransactions);
@@ -57,7 +69,7 @@ export default function TransactionsPage() {
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [accountId]);
+    }, [accountId, currentMonth, currentYear]);
 
     function openTransactionPopup() {
         setIsTransactionPopupOpen(true);
@@ -93,7 +105,22 @@ export default function TransactionsPage() {
         }
     }
 
-    // @ts-ignore
+    function filterByMonthAndYear(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+        const { name, value } = e.target;
+        if (name === "month") {
+            setCurrentMonth(Number(value));
+        }
+        if (name === "year") {
+            setCurrentYear(Number(value));
+        }
+    }
+
+    function resetFilters(): void {
+        setCurrentMonth(defaultMonth);
+        setCurrentYear(defaultYear);
+        load();
+    }
+
     // @ts-ignore
     return (
         <div>
@@ -105,18 +132,56 @@ export default function TransactionsPage() {
                     </p>
                 </div>
 
-                <button onClick={openTransactionPopup} className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
+                <button onClick={openTransactionPopup}
+                        className="text-sm px-3 py-1.5 rounded-md bg-slate-900 text-white">
                     Add Transaction
                 </button>
             </div>
 
-            <Popup open={isTransactionPopupOpen} onClose={closeTransactionPopup} title="Add Transaction">
-                <TransactionForm accountId={accountId} onCreated={closeTransactionPopup} onUpdated={closeTransactionPopup} transaction={selectedTransaction} />
+            <Popup open={isTransactionPopupOpen} onClose={closeTransactionPopup} title="Add Transaction"
+                   children={
+                       <TransactionForm accountId={accountId} onCreated={closeTransactionPopup}
+                                        onUpdated={closeTransactionPopup} transaction={selectedTransaction}/>
+                   }>
             </Popup>
 
-            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Transaction">
-                <DeleteConfirmation objId={selectedTransaction?.id} objType="transaction" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
+            <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Transaction"
+                   children={
+                       <DeleteConfirmation objId={selectedTransaction?.id} objType="transaction" onConfirm={closeDeletePopup}
+                                           onCancel={closeDeletePopup}/>
+                   }>
             </Popup>
+
+            <div className="bg-white border rounded-xl p-3 mb-2">
+                <h2 className="font-semibold ">Filter Transactions</h2>
+
+                <div className="filters-wrapepr grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div className="md:col-span-2 my-2">
+                        <label className="block text-xs font-medium text-slate-700 mb-1">Filter by Year and
+                            Month</label>
+
+                        <div className="flex gap-1">
+                            <select name="year"
+                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                                    onChange={filterByMonthAndYear}>
+                                <option value="2026" selected>2026</option>
+                            </select>
+
+                            <select name="month"
+                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                                    onChange={filterByMonthAndYear}>
+                                <option value="">Select Month</option>
+                                <option value="03">March</option>
+                                <option value="04">April</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button onClick={resetFilters} className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50 w-full">
+                    Reset Filters
+                </button>
+            </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
@@ -200,7 +265,7 @@ export default function TransactionsPage() {
                             <tbody className="divide-y">
                             {normalized.map((a, i) => (
                                 <tr key={a.id} className="text-slate-800">
-                                    <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i+1}</td>
+                                    <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i + 1}</td>
                                     <td className="px-4 py-3">${a.amount}</td>
                                     <td className="px-4 py-3">{a.category ?? "-"}</td>
                                     <td className="px-4 py-3">{a.merchant ?? "-"}</td>
@@ -209,8 +274,10 @@ export default function TransactionsPage() {
                                     <td className="px-4 py-3">{a.note ?? "-"}</td>
                                     {/* Delete action placeholder */}
                                     <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editTransaction(a)} />
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteTransaction(a)} />
+                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer"
+                                                    onClick={() => editTransaction(a)}/>
+                                        <TrashIcon className="size-4 text-red-500 cursor-pointer"
+                                                   onClick={() => deleteTransaction(a)}/>
                                     </td>
                                 </tr>
                             ))}

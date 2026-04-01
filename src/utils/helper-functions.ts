@@ -17,6 +17,10 @@ export function formatDate(date: Date, year:boolean, month:boolean, day:boolean)
     let _month = date.getMonth();
     let _day = date.getDate();
 
+    // console.log("year", _year);
+    // console.log("month", _month);
+    // console.log("day", _day);
+
     if (year && month && day) {
         formattedDate = `${months[_month]} ${_day}, ${_year}`;
     } else if (year && month && !day) {

@@ -18,6 +18,15 @@ export type Transaction = {
     updated_at?: string | null;
 };
 
+export type TransactionGetPayload = {
+    account_id: number;
+    type?: string;
+    category_id?: number;
+    merchant_id?: number;
+    month?: number;
+    year?: number;
+};
+
 export type TransactionCreatePayload = {
     amount: number;
     type: string;
@@ -33,8 +42,9 @@ type TransactionsResponse = { data: { transactions: Transaction[] } };
 
 export const transactionsApi = {
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<TransactionsResponse> {
-        const { data } = await http.get(`/api/transactions/${accountId}`);
+    async listByAccount(payload: TransactionGetPayload): Promise<TransactionsResponse> {
+        // @ts-ignore
+        const { data } = await http.get(`/api/transactions`, { params: payload });
         return data;
     },
 
