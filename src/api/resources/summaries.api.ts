@@ -6,6 +6,7 @@ export type Summary = {
     budget: number;
     total_spent: number;
     transactions_count: number;
+    type: string;
 };
 
 type SummariesResponse = { data: { summary: Summary[] } };

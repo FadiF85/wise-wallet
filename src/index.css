@@ -5,17 +5,21 @@
 
 html, body, #root { height: 100%; }
 
-.desktop-transactions {
+.desktop-transactions, .desktop-summaries {
     display: none;
 }
 
 @media screen and (min-width: 900px) {
-    .mobile-transactions {
+    .mobile-transactions, .mobile-summaries {
         display: none;
     }
 
     .desktop-transactions {
         display: table;
+    }
+
+    .desktop-summaries {
+        display: block;
     }
 }
 
@@ -96,5 +100,16 @@ html, body, #root { height: 100%; }
     background-color: #ef4444;
 }
 .index.orange, .accordion-title.transactions .item.orange {
+    background-color: #fdba74;
+}
+
+
+.green-bg {
+    background-color: #497d00;
+}
+.red-bg {
+    background-color: #ef4444;
+}
+.orange-bg {
     background-color: #fdba74;
 }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import {Summary, summariesApi} from "../../api/resources/summaries.api";
+import {SummaryCard} from "../../components/SummaryCard";
 
 
 export default function SummariesPage() {
@@ -47,6 +48,17 @@ export default function SummariesPage() {
     }, [accountId]);
 
 
+    function getIndexClass(type: string) {
+        if (type === "Income") {
+            return "green-bg";
+        } else if (type === "Bill" || type === "Subscription") {
+            return "orange-bg";
+        } else {
+            return "red-bg";
+        }
+    }
+
+
     // @ts-ignore
     return (
         <div>
@@ -77,34 +89,43 @@ export default function SummariesPage() {
                 ) : normalized.length === 0 ? (
                     <div className="p-4 text-sm text-slate-600">No merchants yet.</div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="min-w-full text-sm">
-                            <thead className="bg-slate-50 text-slate-700">
-                            <tr className="text-left">
-                                <th className="px-4 py-3 w-0/12">#</th>
-                                <th className="px-4 py-3 w-2/12">Category</th>
-                                <th className="px-4 py-3 w-2/12">Budget</th>
-                                <th className="px-4 py-3 w-2/12">Total Spend</th>
-                                <th className="px-4 py-3">Spent Percentage</th>
-                                <th className="px-4 py-3">Transactions Count</th>
-                            </tr>
-                            </thead>
-                            <tbody className="divide-y">
+                    <>
+                        <div className="mobile-summaries">
                             {normalized.map((s, i) => (
-                                <tr key={s.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{i + 1}</td>
-                                    <td className="px-4 py-3">{s.title}</td>
-                                    <td className="px-4 py-3">${s.budget}</td>
-                                    <td className="px-4 py-3">${s.total_spent}</td>
-                                    <td className={`px-4 py-3 ${s.total_spent > s.budget ? 'text-red-600' : 'text-green-600'}`}>
-                                        {((s.total_spent/s.budget) * 100).toFixed(2)}%
-                                    </td>
-                                    <td className="px-4 py-3">{s.transactions_count}</td>
-                                </tr>
+                                <SummaryCard index={i} summary={s} key={s.id} />
                             ))}
-                            </tbody>
-                        </table>
-                    </div>
+                        </div>
+
+                        <div className="overflow-x-auto desktop-summaries">
+                            <table className="min-w-full text-sm">
+                                <thead className="bg-slate-50 text-slate-700">
+                                <tr className="text-left">
+                                    <th className="px-4 py-3 w-0/12">#</th>
+                                    <th className="px-4 py-3 w-2/12">Category</th>
+                                    <th className="px-4 py-3 w-2/12">Budget</th>
+                                    <th className="px-4 py-3 w-2/12">Total Spend</th>
+                                    <th className="px-4 py-3">Spent Percentage</th>
+                                    <th className="px-4 py-3">Transactions Count</th>
+                                </tr>
+                                </thead>
+                                <tbody className="divide-y">
+                                {normalized.map((s, i) => (
+                                    <tr key={s.id} className="text-slate-800">
+                                        <td className={`px-4 py-3 w-0 text-white ${getIndexClass(s.type)}`}>{i + 1}</td>
+                                        <td className="px-4 py-3">{s.title}</td>
+                                        <td className="px-4 py-3">{s.budget ? `$${s.budget}` : '-'}</td>
+                                        <td className="px-4 py-3">${s.total_spent}</td>
+                                        <td className={`px-4 py-3 ${s.total_spent > s.budget ? 'text-red-600' : 'text-green-600'}`}>
+                                            { s.budget ? `${((s.total_spent / s.budget) * 100).toFixed(2)}%` : ''}
+                                        </td>
+                                        <td className="px-4 py-3">{s.transactions_count}</td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
+
                 )}
             </div>
         </div>
