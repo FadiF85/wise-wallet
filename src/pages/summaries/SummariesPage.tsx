@@ -1,6 +1,6 @@
 // @ts-ignore
 import React, { useEffect, useMemo, useState } from "react";
-import {formatDate, normalizeList} from "../../utils/helper-functions";
+import {formatDate, fullMonths, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import {Summary, summariesApi, SummaryPayload} from "../../api/resources/summaries.api";
 import {SummaryCard} from "../../components/SummaryCard";
@@ -136,7 +136,7 @@ export default function SummariesPage() {
         <div>
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">{`${currentMonth} ${currentYear}`} Summary</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">{`${fullMonths[currentMonth-1]} ${currentYear}`} Summary</h1>
                 </div>
             </div>
 

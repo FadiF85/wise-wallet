@@ -24,9 +24,9 @@ export function SummaryCard({ summary, key }: Props) {
     }
 
     return (
-        <div className="p-3 border rounded-xl m-2">
-            <div className="top flex justify-between items-center">
-                <div className="flex items-center gap-2">
+        <div className="py-3 px-2 border rounded-xl mx-1 my-2">
+            <div className="top flex justify-between items-start">
+                <div className="flex items-start gap-2">
                     {
                         summary.type === "Income" ? (
                             <WalletIcon className="text-green-600 w-6"/>
@@ -38,14 +38,13 @@ export function SummaryCard({ summary, key }: Props) {
                     }
 
                     <div>
-                        <div className="font-semibold">{summary.title}</div>
-                        <div
-                            className="font-light text-xs">{`${summary.transactions_count} ${summary.transactions_count > 1 ? 'Transactions' : 'Transaction'} `}</div>
+                        <div className="font-bold text-sm">{summary.title}</div>
+                        <div className="font-light text-xs">{`${summary.transactions_count} ${summary.transactions_count > 1 ? 'Transactions' : 'Transaction'} `}</div>
                     </div>
                 </div>
 
                 { summary.type !== "Income" ? (
-                    <div className="font-semibold">
+                    <div className="font-semibold text-sm">
                         {`$${summary.total_spent} / $${summary.budget}`}
                     </div>
                 ) : (
