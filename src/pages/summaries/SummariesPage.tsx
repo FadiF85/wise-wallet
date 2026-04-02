@@ -115,7 +115,7 @@ export default function SummariesPage() {
                 <div>
                     {totalIncome > 0 && (
                         <div className="flex justify-between my-3">
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-end gap-2">
                                 <WalletIcon className="text-green-600 w-5"/>
                                 <span className="font-semibold">Income</span>
                             </div>
@@ -126,7 +126,7 @@ export default function SummariesPage() {
 
                     {totalExpenses > 0 && (
                         <div className="flex justify-between my-3">
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-end gap-2">
                                 <BanknotesIcon className="text-red-600 w-5"/>
                                 <span className="font-semibold">Expenses</span>
                             </div>
@@ -137,7 +137,7 @@ export default function SummariesPage() {
 
                     {totalBills > 0 && (
                         <div className="flex justify-between my-3">
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-end gap-2">
                                 <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
                                 <span className="font-semibold">Bills</span>
                             </div>
@@ -148,7 +148,7 @@ export default function SummariesPage() {
 
                     {totalSubscriptions > 0 && (
                         <div className="flex justify-between my-3">
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-end gap-2">
                                 <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
                                 <span className="font-semibold">Subscriptions</span>
                             </div>
@@ -160,7 +160,7 @@ export default function SummariesPage() {
                     <div className="h-1 border-b w-full"></div>
 
                     <div className="flex justify-between my-3">
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-end gap-2">
                             <CalculatorIcon className={`w-5 ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}/>
                             <span className="font-semibold">Balance</span>
                         </div>
@@ -193,7 +193,7 @@ export default function SummariesPage() {
                     <>
                         <div className="mobile-summaries">
                             {normalized.map((s, i) => (
-                                <SummaryCard index={i} summary={s} key={s.id}/>
+                                <SummaryCard summary={s} key={s.id}/>
                             ))}
                         </div>
 
