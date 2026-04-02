@@ -2,9 +2,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
-import {Summary, summariesApi} from "../../api/resources/summaries.api";
+import {Summary, summariesApi, SummaryPayload} from "../../api/resources/summaries.api";
 import {SummaryCard} from "../../components/SummaryCard";
 import {WalletIcon, BanknotesIcon, ArrowPathRoundedSquareIcon, CalculatorIcon} from "@heroicons/react/16/solid";
+import {TransactionGetPayload} from "../../api/resources/transactions.api";
 
 
 export default function SummariesPage() {
@@ -13,6 +14,9 @@ export default function SummariesPage() {
     It should be stored in the context state upon login
      */
     const accountId = 1;
+    const currentDate = new Date();
+    const defaultMonth = currentDate.getMonth() + 1;
+    const defaultYear = currentDate.getFullYear();
 
     // Store raw API items, loading state, and error
     const [items, setItems] = useState<Summary[]>([]);
@@ -23,6 +27,10 @@ export default function SummariesPage() {
     const [totalIncome, setTotalIncome] = useState<number>(0);
     const [totalBills, setTotalBills] = useState<number>(0);
     const [totalSubscriptions, setTotalSubscriptions] = useState<number>(0);
+
+    // Filtration related
+    const [currentMonth, setCurrentMonth] = useState<number>(defaultMonth);
+    const [currentYear, setCurrentYear] = useState<number>(defaultYear);
 
     // Computed constants
     const totalBalance = totalIncome - totalExpenses - totalBills - totalSubscriptions;
@@ -40,7 +48,12 @@ export default function SummariesPage() {
         setError("");
 
         try {
-            const data = await summariesApi.listByAccount(accountId);
+            const payload: SummaryPayload = {
+                account_id: 1,
+                year: currentYear,
+                month: currentMonth
+            };
+            const data = await summariesApi.listByAccount(payload);
             setItems(data.data.summary);
 
             // Get the totals
@@ -88,7 +101,7 @@ export default function SummariesPage() {
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [accountId]);
+    }, [accountId, currentMonth, currentYear]);
 
 
     function getIndexClass(type: string) {
@@ -101,13 +114,29 @@ export default function SummariesPage() {
         }
     }
 
+    function filterByMonthAndYear(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+        const { name, value } = e.target;
+        if (name === "month") {
+            setCurrentMonth(Number(value));
+        }
+        if (name === "year") {
+            setCurrentYear(Number(value));
+        }
+    }
+
+    function resetFilters(): void {
+        setCurrentMonth(defaultMonth);
+        setCurrentYear(defaultYear);
+        load();
+    }
+
 
     // @ts-ignore
     return (
         <div>
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">{formatDate(selectedDate, true, true, false)} Summary</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">{`${currentMonth} ${currentYear}`} Summary</h1>
                 </div>
             </div>
 
@@ -161,13 +190,47 @@ export default function SummariesPage() {
 
                     <div className="flex justify-between my-3">
                         <div className="flex items-end gap-2">
-                            <CalculatorIcon className={`w-5 ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}/>
+                            <CalculatorIcon
+                                className={`w-5 ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}/>
                             <span className="font-semibold">Balance</span>
                         </div>
 
-                        <span className={`font-semibold ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}>${totalBalance.toFixed(2)}</span>
+                        <span
+                            className={`font-semibold ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}>${totalBalance.toFixed(2)}</span>
                     </div>
                 </div>
+            </div>
+
+            <div className="bg-white border rounded-xl p-3 mb-2">
+                <h2 className="font-semibold ">Filter Summaries</h2>
+
+                <div className="filters-wrapepr grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div className="md:col-span-2 my-2">
+                        <label className="block text-xs font-medium text-slate-700 mb-1">Filter by Year and
+                            Month</label>
+
+                        <div className="flex gap-1">
+                            <select name="year"
+                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                                    onChange={filterByMonthAndYear}>
+                                <option value="2026" selected>2026</option>
+                            </select>
+
+                            <select name="month"
+                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                                    onChange={filterByMonthAndYear}>
+                                <option value="">Select Month</option>
+                                <option value="03">March</option>
+                                <option value="04">April</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button onClick={resetFilters}
+                        className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50 w-full">
+                    Reset Filters
+                </button>
             </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
@@ -178,7 +241,7 @@ export default function SummariesPage() {
                         onClick={load}
                         className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50"
                     >
-                    Refresh
+                        Refresh
                     </button>
                 </div>
 

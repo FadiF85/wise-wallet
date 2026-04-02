@@ -9,13 +9,19 @@ export type Summary = {
     type: string;
 };
 
+export type SummaryPayload = {
+    account_id: number;
+    month?: number;
+    year?: number;
+}
+
 type SummariesResponse = { data: { summary: Summary[] } };
 
 export const summariesApi = {
 
     // @ts-ignore
-    async listByAccount(accountId: string | number): Promise<SummariesResponse> {
-        const { data } = await http.get(`/api/summary/${accountId}`);
+    async listByAccount(payload: SummaryPayload): Promise<SummariesResponse> {
+        const { data } = await http.get(`/api/summary`, { params: payload });
         return data;
     },
 
