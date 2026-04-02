@@ -8,6 +8,7 @@ import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 import {MyAccordion} from "../../components/Accordion";
+import {TransactionCard} from "../../components/TransactionCard";
 
 
 export default function TransactionsPage() {
@@ -205,47 +206,8 @@ export default function TransactionsPage() {
                 ) : (
                     <div className="overflow-x-auto">
                         <div className="mobile-transactions">
-                            {normalized.map((a, i) => (
-                                <MyAccordion key={i}
-                                             title={<div className="accordion-title transactions">
-                                                 <div className="left-col">
-                                                     <div className={`item index ${getIndexClass(a)}`}>
-                                                         <div className="item-label">{i + 1}</div>
-                                                     </div>
-                                                     <div className="item amount">${a.amount}</div>
-                                                     <div className="category-and-date">
-                                                         <div className="item category">{a.category}</div>
-                                                         <div className="item date">{a.transaction_date ?? "-"}</div>
-                                                     </div>
-                                                 </div>
-
-                                                 <div className="right-col">
-                                                     <PencilIcon className="size-4 text-orange-300 cursor-pointer"
-                                                                 onClick={() => editTransaction(a)}/>
-                                                     <TrashIcon className="size-4 text-red-500 cursor-pointer"
-                                                                onClick={() => deleteTransaction(a)}/>
-                                                 </div>
-                                             </div>}
-
-                                             body={
-                                                 <div className="accordion-content transactions">
-                                                     <div className="item">
-                                                         <div className="item-label">Merchant:</div>
-                                                         <div className="item-content">{a.merchant ?? "-"}</div>
-                                                     </div>
-
-                                                     <div className="item">
-                                                         <div className="item-label">Payment Method:</div>
-                                                         <div className="item-content">{a.payment_method ?? "-"}</div>
-                                                     </div>
-
-                                                     <div className="item notes">
-                                                         <div className="item-label">Notes:</div>
-                                                         <div className="item-content">{a.note ?? "-"}</div>
-                                                     </div>
-                                                 </div>
-                                             }
-                                />
+                            {normalized.map((t, i) => (
+                                <TransactionCard key={t.id} transaction={t} onEdit={() => editTransaction(t)} onDelete={() => deleteTransaction(t)} />
                             ))}
                         </div>
 

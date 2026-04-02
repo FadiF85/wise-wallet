@@ -2,8 +2,8 @@
 import React, { useState, ReactNode } from "react";
 
 type MyAccordionProps = {
-    titleSlot: ReactNode;
-    bodySlot: ReactNode;
+    title: ReactNode;
+    body: ReactNode;
     defaultOpen?: boolean;
 };
 
