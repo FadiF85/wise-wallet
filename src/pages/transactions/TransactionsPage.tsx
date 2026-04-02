@@ -8,7 +8,7 @@ import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 import {MyAccordion} from "../../components/Accordion";
-import {getFormattedDate} from "flowbite-react/dist/components/Datepicker/helpers";
+
 
 export default function TransactionsPage() {
     /*

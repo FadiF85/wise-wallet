@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+// @ts-ignore
+import React, { useEffect, useMemo, useState } from "react";
 import {formatDate, normalizeList} from "../../utils/helper-functions";
 import type { NormalizedApiError } from "../../api/http";
 import {Summary, summariesApi} from "../../api/resources/summaries.api";
 import {SummaryCard} from "../../components/SummaryCard";
+import {WalletIcon, BanknotesIcon, ArrowPathRoundedSquareIcon, CalculatorIcon} from "@heroicons/react/16/solid";
 
 
 export default function SummariesPage() {
@@ -21,6 +23,9 @@ export default function SummariesPage() {
     const [totalIncome, setTotalIncome] = useState<number>(0);
     const [totalBills, setTotalBills] = useState<number>(0);
     const [totalSubscriptions, setTotalSubscriptions] = useState<number>(0);
+
+    // Computed constants
+    const totalBalance = totalIncome - totalExpenses - totalBills - totalSubscriptions;
 
 
     // Always work with a plain Transaction[] in the UI
@@ -102,20 +107,78 @@ export default function SummariesPage() {
         <div>
             <div className="flex justify-between items-start mb-6">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Transactions Summary for {formatDate(selectedDate, true, true, false)}</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">{formatDate(selectedDate, true, true, false)} Summary</h1>
                 </div>
+            </div>
 
+            <div className="bg-white border rounded-xl p-3 mb-2">
+                <div>
+                    {totalIncome > 0 && (
+                        <div className="flex justify-between my-3">
+                            <div className="flex items-center gap-1">
+                                <WalletIcon className="text-green-600 w-5"/>
+                                <span className="font-semibold">Income</span>
+                            </div>
+
+                            <span className="text-green-600 font-semibold">${totalIncome.toFixed(2)}</span>
+                        </div>
+                    )}
+
+                    {totalExpenses > 0 && (
+                        <div className="flex justify-between my-3">
+                            <div className="flex items-center gap-1">
+                                <BanknotesIcon className="text-red-600 w-5"/>
+                                <span className="font-semibold">Expenses</span>
+                            </div>
+
+                            <span className="text-red-600 font-semibold">${totalExpenses.toFixed(2)}</span>
+                        </div>
+                    )}
+
+                    {totalBills > 0 && (
+                        <div className="flex justify-between my-3">
+                            <div className="flex items-center gap-1">
+                                <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
+                                <span className="font-semibold">Bills</span>
+                            </div>
+
+                            <span className="text-orange-400 font-semibold">${totalBills.toFixed(2)}</span>
+                        </div>
+                    )}
+
+                    {totalSubscriptions > 0 && (
+                        <div className="flex justify-between my-3">
+                            <div className="flex items-center gap-1">
+                                <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
+                                <span className="font-semibold">Subscriptions</span>
+                            </div>
+
+                            <span className="text-orange-400 font-semibold">${totalSubscriptions.toFixed(2)}</span>
+                        </div>
+                    )}
+
+                    <div className="h-1 border-b w-full"></div>
+
+                    <div className="flex justify-between my-3">
+                        <div className="flex items-center gap-1">
+                            <CalculatorIcon className={`w-5 ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}/>
+                            <span className="font-semibold">Balance</span>
+                        </div>
+
+                        <span className={`font-semibold ${totalBalance < totalIncome ? 'text-green-600' : 'text-red-600'}`}>${totalBalance.toFixed(2)}</span>
+                    </div>
+                </div>
             </div>
 
             <div className="bg-white border rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
-                    <h2 className="font-semibold">All Transactions Per Categories</h2>
+                    <h2 className="font-semibold">Transactions by Category</h2>
                     {/* Manual reload */}
                     <button
                         onClick={load}
                         className="text-sm px-3 py-1.5 rounded-md border hover:bg-slate-50"
                     >
-                        Refresh
+                    Refresh
                     </button>
                 </div>
 
@@ -128,47 +191,6 @@ export default function SummariesPage() {
                     <div className="p-4 text-sm text-slate-600">No merchants yet.</div>
                 ) : (
                     <>
-                        <div className="mb-2">
-                            {totalIncome > 0 && (
-                                <div
-                                    className="green-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
-                                    <div>Total Income:</div>
-                                    <div>${totalIncome.toFixed(2)}</div>
-                                </div>
-                            )}
-
-                            {totalExpenses > 0 && (
-                                <div
-                                    className="red-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
-                                    <div>Total Expenses:</div>
-                                    <div>${totalExpenses.toFixed(2)}</div>
-                                </div>
-                            )}
-
-                            {totalBills > 0 && (
-                                <div
-                                    className="orange-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
-                                    <div>Total Bills:</div>
-                                    <div>${totalBills.toFixed(2)}</div>
-                                </div>
-                            )}
-
-                            {totalSubscriptions > 0 && (
-                                <div
-                                    className="orange-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
-                                    <div>Total Subscriptions:</div>
-                                    <div>${totalSubscriptions.toFixed(2)}</div>
-                                </div>
-                            )}
-
-                            <div
-                                className="green-bg text-white p-2 flex justify-between font-semibold border-b border-gray-200">
-                                <div>Total:</div>
-                                <div>${`${(totalIncome - - totalExpenses - totalBills - totalSubscriptions).toFixed(2)}`}</div>
-                            </div>
-                        </div>
-
-
                         <div className="mobile-summaries">
                             {normalized.map((s, i) => (
                                 <SummaryCard index={i} summary={s} key={s.id}/>
