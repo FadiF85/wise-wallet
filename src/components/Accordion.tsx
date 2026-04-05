@@ -31,10 +31,10 @@ export const MyAccordion: React.FC<MyAccordionProps> = ({ title, body, defaultOp
             </button>
 
             <div
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                className={`transition-all duration-300 ease-in-out ${
                     isOpen
-                        ? "max-h-96 opacity-100"
-                        : "max-h-0 opacity-0"
+                        ? "max-h-96 overflow-y-auto block"
+                        : "max-h-0 hidden"
                 }`}
             >
                 <div className="text-sm text-gray-700">{body}</div>

@@ -245,6 +245,18 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                 </select>
             </div>
 
+            <div className="md:col-span-2">
+                <label className="block text-xs font-medium text-slate-700 mb-1">Date (Optional)</label>
+                <Datepicker className="bg-white" name="transaction_date" value={form.transaction_date || new Date()}
+                            onChange={(date) =>
+                                setForm((prev) => ({
+                                    ...prev,
+                                    transaction_date: date ?? new Date(),
+                                }))
+                            }
+                />
+            </div>
+
             {showMerchantInput && (
                 <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-slate-700 mb-1">Merchant (Optional)</label>
@@ -273,19 +285,6 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                     </select>
                 </div>
             )}
-
-
-            <div className="md:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 mb-1">Date</label>
-                <Datepicker className="bg-white" name="transaction_date" value={form.transaction_date || new Date()}
-                            onChange={(date) =>
-                                setForm((prev) => ({
-                                    ...prev,
-                                    transaction_date: date ?? new Date(),
-                                }))
-                            }
-                />
-            </div>
 
             <div className="md:col-span-4">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Note</label>
