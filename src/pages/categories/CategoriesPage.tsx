@@ -6,6 +6,7 @@ import {Popup} from "../../components/Popup";
 import CategoryForm from "./CategoryForm";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
+import {CategoryCard} from "../../components/CtegoryCard";
 
 export default function CategoriesPage() {
     /*
@@ -115,45 +116,57 @@ export default function CategoriesPage() {
                 ) : normalized.length === 0 ? (
                     <div className="p-4 text-sm text-slate-600">No categories yet.</div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="min-w-full text-sm">
-                            <thead className="bg-slate-50 text-slate-700">
-                            <tr className="text-left">
-                                <th className="px-4 py-3 w-0/12">#</th>
-                                <th className="px-4 py-3 w-4/12">Title</th>
-                                <th className="px-4 py-3 w-2/12">Budget</th>
-                                <th className="px-4 py-3 w-2/12">Type</th>
-                                <th className="px-4 py-3 w-2/12">Frequency</th>
-                                <th className="px-4 py-3 w-2/12">Actions</th>
-                            </tr>
-                            </thead>
-                            <tbody className="divide-y">
-                            {normalized.map((c, i) => (
-                                <tr key={c.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{i + 1}</td>
-                                    <td className="px-4 py-3">{c.title}</td>
-                                    <td className="px-4 py-3">{(c.budget && c.budget !== 0) ? `$${c.budget}` : "-"}</td>
-                                    <td className="px-4 py-3">{c.type ?? "-"}</td>
-                                    <td className="px-4 py-3">{c.frequency ?? "-"}</td>
-                                    {/* Delete action placeholder */}
-                                    <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editCategory(c)} />
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteCategory(c)} />
-                                    </td>
-                                </tr>
+                    <>
+                        <div className="mobile-lists">
+                            {normalized.map((c, index) => (
+                                <CategoryCard key={index} category={c} onEdit={() => editCategory(c)} onDelete={() => deleteCategory(c)} />
                             ))}
-                            </tbody>
-                        </table>
-                    </div>
+                        </div>
+
+                        <div className="overflow-x-auto desktop-lists">
+                            <table className="min-w-full text-sm">
+                                <thead className="bg-slate-50 text-slate-700">
+                                <tr className="text-left">
+                                    <th className="px-4 py-3 w-0/12">#</th>
+                                    <th className="px-4 py-3 w-4/12">Title</th>
+                                    <th className="px-4 py-3 w-2/12">Budget</th>
+                                    <th className="px-4 py-3 w-2/12">Type</th>
+                                    <th className="px-4 py-3 w-2/12">Frequency</th>
+                                    <th className="px-4 py-3 w-2/12">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody className="divide-y">
+                                {normalized.map((c, i) => (
+                                    <tr key={c.id} className="text-slate-800">
+                                        <td className="px-4 py-3">{i + 1}</td>
+                                        <td className="px-4 py-3">{c.title}</td>
+                                        <td className="px-4 py-3">{(c.budget && c.budget !== 0) ? `$${c.budget}` : "-"}</td>
+                                        <td className="px-4 py-3">{c.type ?? "-"}</td>
+                                        <td className="px-4 py-3">{c.frequency ?? "-"}</td>
+                                        {/* Delete action placeholder */}
+                                        <td className="text-center px-4 pt-3 flex gap-3 items-center">
+                                            <PencilIcon className="size-4 text-orange-300 cursor-pointer"
+                                                        onClick={() => editCategory(c)}/>
+                                            <TrashIcon className="size-4 text-red-500 cursor-pointer"
+                                                       onClick={() => deleteCategory(c)}/>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 )}
             </div>
 
             <Popup open={isCategoryPopupOpen} onClose={closeCategoryPopup} title="Add Category">
-                <CategoryForm accountId={accountId} onCreated={closeCategoryPopup} onUpdated={closeCategoryPopup} category={selectedCategory} />
+                <CategoryForm accountId={accountId} onCreated={closeCategoryPopup} onUpdated={closeCategoryPopup}
+                              category={selectedCategory}/>
             </Popup>
 
             <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Category">
-                <DeleteConfirmation objId={selectedCategory?.id} objType="category" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
+                <DeleteConfirmation objId={selectedCategory?.id} objType="category" onConfirm={closeDeletePopup}
+                                    onCancel={closeDeletePopup}/>
             </Popup>
         </div>
     );

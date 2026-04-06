@@ -143,7 +143,7 @@ export default function CategoryForm({ accountId, onCreated, onUpdated, category
                 </select>
             </div>
 
-            <div>
+            <div className="hidden">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Frequency</label>
                 <select name="frequency" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
                         value={form.frequency} onChange={onChange}>

@@ -210,7 +210,7 @@ export default function SummariesPage() {
                 </button>
             </div>
 
-            <div className="bg-white border rounded-xl p-3 mb-2">
+            <div className="bg-white border rounded-xl p-3 mb-2 mobile-lists">
                 <div>
                     {totalIncome > 0 && (
                         <MyAccordion
@@ -312,7 +312,7 @@ export default function SummariesPage() {
             </div>
 
 
-            <div className="bg-white border rounded-xl overflow-hidden desktop-summaries">
+            <div className="bg-white border rounded-xl overflow-hidden desktop-lists">
                 <div className="px-4 py-3 border-b flex items-center justify-between">
                     <h2 className="font-semibold">Transactions by Category</h2>
                     {/* Manual reload */}

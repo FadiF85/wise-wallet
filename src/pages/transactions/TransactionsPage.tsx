@@ -205,46 +205,48 @@ export default function TransactionsPage() {
                     <div className="p-4 text-sm text-slate-600">No Transactions yet.</div>
                 ) : (
                     <div className="overflow-x-auto">
-                        <div className="mobile-transactions">
+                        <div className="mobile-lists">
                             {normalized.map((t, i) => (
                                 <TransactionCard key={t.id} transaction={t} onEdit={() => editTransaction(t)} onDelete={() => deleteTransaction(t)} />
                             ))}
                         </div>
 
-                        <table className="min-w-full text-sm desktop-transactions">
-                            <thead className="bg-slate-50 text-slate-700">
-                            <tr className="text-left">
-                                <th className="px-4 py-3 w-0/12 text-center">#</th>
-                                <th className="px-4 py-3 w-1/12">Amount</th>
-                                <th className="px-4 py-3 w-2/12">Category</th>
-                                <th className="px-4 py-3 w-2/12">Merchant</th>
-                                <th className="px-4 py-3 w-2/12">Date</th>
-                                <th className="px-4 py-3 w-2/12">Payment Method</th>
-                                <th className="px-4 py-3 w-2/12">Note</th>
-                                <th className="px-4 py-3 w-1/12">Actions</th>
-                            </tr>
-                            </thead>
-                            <tbody className="divide-y">
-                            {normalized.map((a, i) => (
-                                <tr key={a.id} className="text-slate-800">
-                                    <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i + 1}</td>
-                                    <td className="px-4 py-3">${a.amount}</td>
-                                    <td className="px-4 py-3">{a.category ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.merchant ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.payment_method ?? "-"}</td>
-                                    <td className="px-4 py-3">{a.note ?? "-"}</td>
-                                    {/* Delete action placeholder */}
-                                    <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer"
-                                                    onClick={() => editTransaction(a)}/>
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer"
-                                                   onClick={() => deleteTransaction(a)}/>
-                                    </td>
+                        <div className="desktop-lists">
+                            <table className="min-w-full text-sm">
+                                <thead className="bg-slate-50 text-slate-700">
+                                <tr className="text-left">
+                                    <th className="px-4 py-3 w-0/12 text-center">#</th>
+                                    <th className="px-4 py-3 w-1/12">Amount</th>
+                                    <th className="px-4 py-3 w-2/12">Category</th>
+                                    <th className="px-4 py-3 w-2/12">Merchant</th>
+                                    <th className="px-4 py-3 w-2/12">Date</th>
+                                    <th className="px-4 py-3 w-2/12">Payment Method</th>
+                                    <th className="px-4 py-3 w-2/12">Note</th>
+                                    <th className="px-4 py-3 w-1/12">Actions</th>
                                 </tr>
-                            ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody className="divide-y">
+                                {normalized.map((a, i) => (
+                                    <tr key={a.id} className="text-slate-800">
+                                        <td className={`index px-4 py-3 text-white text-center ${getIndexClass(a)}`}>{i + 1}</td>
+                                        <td className="px-4 py-3">${a.amount}</td>
+                                        <td className="px-4 py-3">{a.category ?? "-"}</td>
+                                        <td className="px-4 py-3">{a.merchant ?? "-"}</td>
+                                        <td className="px-4 py-3">{a.transaction_date ?? "-"}</td>
+                                        <td className="px-4 py-3">{a.payment_method ?? "-"}</td>
+                                        <td className="px-4 py-3">{a.note ?? "-"}</td>
+                                        {/* Delete action placeholder */}
+                                        <td className="text-center px-4 pt-3 flex gap-3 items-center">
+                                            <PencilIcon className="size-4 text-orange-300 cursor-pointer"
+                                                        onClick={() => editTransaction(a)}/>
+                                            <TrashIcon className="size-4 text-red-500 cursor-pointer"
+                                                       onClick={() => deleteTransaction(a)}/>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 )}
             </div>
