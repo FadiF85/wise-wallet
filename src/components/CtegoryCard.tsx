@@ -4,7 +4,6 @@ import {
     WalletIcon,
     BanknotesIcon,
     ArrowPathRoundedSquareIcon,
-    CalculatorIcon,
     PencilIcon, TrashIcon
 } from "@heroicons/react/16/solid";
 import {Category} from "../api/resources/categories.api";

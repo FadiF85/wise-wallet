@@ -1,8 +1,8 @@
-import React, {useEffect, useMemo, useState} from "react";
+// @ts-ignore
+import React, {useEffect, useState} from "react";
 import type { NormalizedApiError } from "../../api/http";
-import {ApiList, Merchant, MerchantCreatePayload, merchantsApi} from "../../api/resources/merchants.api";
-import {categoriesApi, Category} from "../../api/resources/categories.api";
-import {normalizeList} from "../../utils/helper-functions";
+import {Merchant, MerchantCreatePayload, merchantsApi} from "../../api/resources/merchants.api";
+
 
 type Props = {
     accountId: number;
@@ -69,10 +69,10 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
                 await merchantsApi.update(merchant.id, payload);
                 onUpdated?.();
             } else {
-                await merchantsApi.create(accountId, payload);
+                await merchantsApi.create(payload);
                 onCreated?.();
             }
-            setForm({  name: "", category_id: 0 });
+            setForm({  name: "" });
         } catch (e2) {
             const err = e2 as NormalizedApiError;
             if (merchant) {

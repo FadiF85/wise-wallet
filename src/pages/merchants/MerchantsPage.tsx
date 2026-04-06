@@ -6,6 +6,7 @@ import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
 import {merchantsApi, Merchant} from "../../api/resources/merchants.api";
 import MerchantForm from "./MerchantForm";
+import {MerchantCard} from "../../components/MerchantCard";
 
 export default function MerchantsPage() {
     /*
@@ -116,39 +117,51 @@ export default function MerchantsPage() {
                 ) : normalized.length === 0 ? (
                     <div className="p-4 text-sm text-slate-600">No merchants yet.</div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="min-w-full text-sm">
-                            <thead className="bg-slate-50 text-slate-700">
-                            <tr className="text-left">
-                                <th className="px-4 py-3 w-0/12">#</th>
-                                <th className="px-4 py-3 w-10/12">Name</th>
-                                <th className="px-4 py-3">Actions</th>
-                            </tr>
-                            </thead>
-                            <tbody className="divide-y">
-                            {normalized.map((m, i) => (
-                                <tr key={m.id} className="text-slate-800">
-                                    <td className="px-4 py-3">{i + 1}</td>
-                                    <td className="px-4 py-3">{m.name}</td>
-                                    {/* Delete action placeholder */}
-                                    <td className="text-center px-4 pt-3 flex gap-3 items-center">
-                                        <PencilIcon className="size-4 text-orange-300 cursor-pointer" onClick={() => editMerchant(m)} />
-                                        <TrashIcon className="size-4 text-red-500 cursor-pointer" onClick={() => deleteMerchant(m)} />
-                                    </td>
-                                </tr>
+                    <>
+                        <div className="mobile-lists">
+                            {normalized.map((merchant, index) => (
+                                <MerchantCard key={index} merchant={merchant} onEdit={() => editMerchant(merchant)} onDelete={() => deleteMerchant(merchant)} />
                             ))}
-                            </tbody>
-                        </table>
-                    </div>
+                        </div>
+
+                        <div className="overflow-x-auto desktop-lists">
+                            <table className="min-w-full text-sm">
+                                <thead className="bg-slate-50 text-slate-700">
+                                <tr className="text-left">
+                                    <th className="px-4 py-3 w-0/12">#</th>
+                                    <th className="px-4 py-3 w-10/12">Name</th>
+                                    <th className="px-4 py-3">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody className="divide-y">
+                                {normalized.map((m, i) => (
+                                    <tr key={m.id} className="text-slate-800">
+                                        <td className="px-4 py-3">{i + 1}</td>
+                                        <td className="px-4 py-3">{m.name}</td>
+                                        {/* Delete action placeholder */}
+                                        <td className="text-center px-4 pt-3 flex gap-3 items-center">
+                                            <PencilIcon className="size-4 text-orange-300 cursor-pointer"
+                                                        onClick={() => editMerchant(m)}/>
+                                            <TrashIcon className="size-4 text-red-500 cursor-pointer"
+                                                       onClick={() => deleteMerchant(m)}/>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 )}
             </div>
 
             <Popup open={isMerchantPopupOpen} onClose={closeMerchantPopup} title="Add Merchant">
-                <MerchantForm accountId={accountId} onCreated={closeMerchantPopup} onUpdated={closeMerchantPopup} merchant={selectedMerchant} />
+                <MerchantForm accountId={accountId} onCreated={closeMerchantPopup} onUpdated={closeMerchantPopup}
+                              merchant={selectedMerchant}/>
             </Popup>
 
             <Popup open={isDeletePopupOpen} onClose={closeDeletePopup} title="Delete Merchant">
-                <DeleteConfirmation objId={selectedMerchant?.id} objType="merchant" onConfirm={closeDeletePopup} onCancel={closeDeletePopup} />
+                <DeleteConfirmation objId={selectedMerchant?.id} objType="merchant" onConfirm={closeDeletePopup}
+                                    onCancel={closeDeletePopup}/>
             </Popup>
         </div>
     );
