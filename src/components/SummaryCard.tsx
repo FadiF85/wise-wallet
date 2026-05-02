@@ -29,7 +29,7 @@ export function SummaryCard({ summary, key }: Props) {
                     <div className="font-light text-xs">{`${summary.transactions_count} ${summary.transactions_count > 1 ? 'Transactions' : 'Transaction'} `}</div>
                 </div>
 
-                { summary.type !== "Income" ? (
+                { summary.type !== "Income" && summary.type !== "Savings & Investments" ? (
                     <div>
                         <div className="font-semibold text-sm text-center">
                             {`$${summary.total_spent} / $${summary.budget}`}

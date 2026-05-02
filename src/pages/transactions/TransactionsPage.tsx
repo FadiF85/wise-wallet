@@ -158,8 +158,7 @@ export default function TransactionsPage() {
 
                 <div className="filters-wrapepr grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div className="md:col-span-2 my-2">
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Filter by Year and
-                            Month</label>
+                        <label className="block text-xs font-medium text-slate-700 mb-1">Filter by Year and Month</label>
 
                         <div className="flex gap-1">
                             <select name="year"
@@ -174,6 +173,8 @@ export default function TransactionsPage() {
                                 <option value="">Select Month</option>
                                 <option value="03">March</option>
                                 <option value="04">April</option>
+                                <option value="05">May</option>
+                                <option value="06">June</option>
                             </select>
                         </div>
                     </div>

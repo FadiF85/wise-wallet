@@ -195,10 +195,13 @@ export default function SummariesPage() {
 
                             <select name="month"
                                     className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
-                                    onChange={filterByMonthAndYear} value={`${currentMonth >= 10 ? currentYear : '0' + currentMonth.toString()}`}>
+                                    onChange={filterByMonthAndYear}
+                                    value={`${currentMonth >= 10 ? currentYear : '0' + currentMonth.toString()}`}>
                                 <option value="">Select Month</option>
                                 <option value="03">March</option>
                                 <option value="04">April</option>
+                                <option value="05">May</option>
+                                <option value="06">June</option>
                             </select>
                         </div>
                     </div>
@@ -212,91 +215,81 @@ export default function SummariesPage() {
 
             <div className="bg-white border rounded-xl p-3 mb-2 mobile-lists">
                 <div>
-                    {totalIncome > 0 && (
-                        <MyAccordion
-                            title={
-                                <div className="flex justify-between my-3 w-full pr-1 pl-2">
-                                    <div className="flex items-end gap-2">
-                                        <WalletIcon className="text-green-600 w-5"/>
-                                        <span className="font-semibold">Income</span>
-                                    </div>
-                                    <span className="text-green-600 font-semibold">${totalIncome.toFixed(2)}</span>
+                    <MyAccordion
+                        title={
+                            <div className="flex justify-between my-3 w-full pr-1 pl-2">
+                                <div className="flex items-end gap-2">
+                                    <WalletIcon className="text-green-600 w-5"/>
+                                    <span className="font-semibold">Income</span>
                                 </div>
-                            }
-                            body={
-                                <div>
-                                    {incomeCategories.length > 0 && incomeCategories.map((c, i) => (
-                                        <SummaryCard summary={c} key={c.id}/>
-                                    ))}
-                                </div>
-                            }
-                        />
-                    )}
+                                <span className="font-semibold">${totalIncome.toFixed(2)}</span>
+                            </div>
+                        }
+                        body={
+                            <div>
+                                {incomeCategories.length > 0 && incomeCategories.map((c, i) => (
+                                    <SummaryCard summary={c} key={c.id}/>
+                                ))}
+                            </div>
+                        }
+                    />
 
+                    <MyAccordion
+                        title={
+                            <div className="flex justify-between my-3 w-full pr-1 pl-2">
+                                <div className="flex items-end gap-2">
+                                    <BanknotesIcon className="text-red-600 w-5"/>
+                                    <span className="font-semibold">Expenses</span>
+                                </div>
+                                <span className="font-semibold">${totalExpenses.toFixed(2)}</span>
+                            </div>
+                        }
+                        body={
+                            <div>
+                                {expensesCategories.length > 0 && expensesCategories.map((c, i) => (
+                                    <SummaryCard summary={c} key={c.id}/>
+                                ))}
+                            </div>
+                        }
+                    />
 
-                    {totalExpenses > 0 && (
-                        <MyAccordion
-                            title={
-                                <div className="flex justify-between my-3 w-full pr-1 pl-2">
-                                    <div className="flex items-end gap-2">
-                                        <BanknotesIcon className="text-red-600 w-5"/>
-                                        <span className="font-semibold">Expenses</span>
-                                    </div>
-                                    <span className="text-red-600 font-semibold">${totalExpenses.toFixed(2)}</span>
+                    <MyAccordion
+                        title={
+                            <div className="flex justify-between my-3 w-full pr-1 pl-2">
+                                <div className="flex items-end gap-2">
+                                    <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
+                                    <span className="font-semibold">Bills</span>
                                 </div>
-                            }
-                            body={
-                                <div>
-                                    {expensesCategories.length > 0 && expensesCategories.map((c, i) => (
-                                        <SummaryCard summary={c} key={c.id}/>
-                                    ))}
-                                </div>
-                            }
-                        />
-                    )}
+                                <span className="font-semibold">${totalBills.toFixed(2)}</span>
+                            </div>
+                        }
+                        body={
+                            <div>
+                                {billsCategories.length > 0 && billsCategories.map((c, i) => (
+                                    <SummaryCard summary={c} key={c.id}/>
+                                ))}
+                            </div>
+                        }
+                    />
 
-                    {totalBills > 0 && (
-                        <MyAccordion
-                            title={
-                                <div className="flex justify-between my-3 w-full pr-1 pl-2">
-                                    <div className="flex items-end gap-2">
-                                        <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
-                                        <span className="font-semibold">Bills</span>
-                                    </div>
-                                    <span className="text-orange-400 font-semibold">${totalBills.toFixed(2)}</span>
+                    <MyAccordion
+                        title={
+                            <div className="flex justify-between my-3 w-full pr-1 pl-2">
+                                <div className="flex items-end gap-2">
+                                    <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
+                                    <span className="font-semibold">Subscriptions</span>
                                 </div>
-                            }
-                            body={
-                                <div>
-                                    {billsCategories.length > 0 && billsCategories.map((c, i) => (
-                                        <SummaryCard summary={c} key={c.id}/>
-                                    ))}
-                                </div>
-                            }
-                        />
-                    )}
-
-                    {totalSubscriptions > 0 && (
-                        <MyAccordion
-                            title={
-                                <div className="flex justify-between my-3 w-full pr-1 pl-2">
-                                    <div className="flex items-end gap-2">
-                                        <ArrowPathRoundedSquareIcon className="text-orange-400 w-5"/>
-                                        <span className="font-semibold">Subscriptions</span>
-                                    </div>
-                                    <span
-                                        className="text-orange-400 font-semibold">${totalSubscriptions.toFixed(2)}</span>
-                                </div>
-                            }
-                            body={
-                                <div>
-                                    {subscriptionsCategories.length > 0 && subscriptionsCategories.map((c, i) => (
-                                        <SummaryCard summary={c} key={c.id}/>
-                                    ))}
-                                </div>
-                            }
-                        />
-                    )}
+                                <span className="font-semibold">${totalSubscriptions.toFixed(2)}</span>
+                            </div>
+                        }
+                        body={
+                            <div>
+                                {subscriptionsCategories.length > 0 && subscriptionsCategories.map((c, i) => (
+                                    <SummaryCard summary={c} key={c.id}/>
+                                ))}
+                            </div>
+                        }
+                    />
 
                     <div className="flex justify-between my-3">
                         <div className="flex items-end gap-2">
