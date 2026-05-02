@@ -94,7 +94,7 @@ export default function MerchantForm({ accountId, onCreated, onUpdated, merchant
                     value={form.name}
                     onChange={onChange}
                     type="text"
-                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm mb-3"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-base mb-3"
                     placeholder="Merchant's name"
                 />
             </div>

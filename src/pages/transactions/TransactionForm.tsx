@@ -216,7 +216,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                     onChange={onChange}
                     type="number"
                     step="0.01"
-                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-base"
                     placeholder="0.00"
                 />
             </div>
@@ -224,7 +224,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
             <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Type</label>
                 <select name="type"
-                        className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                        className="w-full border border-gray-200 rounded-md px-3 py-2 text-base bg-white"
                         value={form.type} onChange={onChange}>
                     <option value="">Select Type</option>
                     {transactionTypes.map((t, i) => (
@@ -236,7 +236,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
             <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
                 <select name="category_id"
-                        className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                        className="w-full border border-gray-200 rounded-md px-3 py-2 text-base bg-white"
                         value={form.category_id} onChange={onChange}>
                     <option value="">Select Category</option>
                     {filteredCategories.map((c) => (
@@ -247,7 +247,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
 
             <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Date (Optional)</label>
-                <Datepicker className="bg-white" name="transaction_date" value={form.transaction_date || new Date()}
+                <Datepicker className="bg-white text-base" name="transaction_date" value={form.transaction_date || new Date()}
                             onChange={(date) =>
                                 setForm((prev) => ({
                                     ...prev,
@@ -261,7 +261,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                 <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-slate-700 mb-1">Merchant (Optional)</label>
                     <select name="merchant_id"
-                            className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                            className="w-full border border-gray-200 rounded-md px-3 py-2 text-base bg-white"
                             value={form.merchant_id} onChange={onChange}>
                         <option value="">Select Merchant</option>
                         {normalizedMerchants.map((m) => (
@@ -276,7 +276,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                 <div className="md:col-span-2">
                     <label className="block text-xs font-medium text-slate-700 mb-1">Payment Method (Optional)</label>
                     <select name="payment_method_id"
-                            className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
+                            className="w-full border border-gray-200 rounded-md px-3 py-2 text-base bg-white"
                             value={form.payment_method_id} onChange={onChange}>
                         <option value="">Select Payment Method</option>
                         {normalizedPaymentMethods.map((p) => (
@@ -292,7 +292,7 @@ export default function TransactionForm({ accountId, onCreated, onUpdated, trans
                     name="note"
                     value={form.note}
                     onChange={onChange}
-                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
+                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-base"
                     rows={3}
                     placeholder="(optional)"
                 />
