@@ -1,5 +1,6 @@
 import { Outlet, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { AppDataProvider } from "../../context/AppDataProvider";
 import {
     Avatar,
     Dropdown, DropdownDivider,
@@ -57,7 +58,9 @@ export default function AppLayout() {
             </header>
 
             <main className="max-w-6xl mx-auto px-4 py-6">
-                <Outlet/>
+                <AppDataProvider>
+                    <Outlet/>
+                </AppDataProvider>
             </main>
         </div>
     );

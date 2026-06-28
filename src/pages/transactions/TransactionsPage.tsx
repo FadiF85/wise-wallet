@@ -7,11 +7,14 @@ import TransactionForm from "./TransactionForm";
 import { Popup } from "../../components/Popup";
 import {PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 import {DeleteConfirmation} from "../../components/DeleteConfirmation";
-import {MyAccordion} from "../../components/Accordion";
 import {TransactionCard} from "../../components/TransactionCard";
+import {useAppData} from "../../context/AppDataContext";
 
 
 export default function TransactionsPage() {
+    const { categories, merchants,
+        loadingCategories, reloadCategories, reloadMerchants
+    } = useAppData();
     /*
     To be updated later..
     It should be stored in the context state upon login
@@ -20,6 +23,7 @@ export default function TransactionsPage() {
     const currentDate = new Date();
     const defaultMonth = currentDate.getMonth() + 1;
     const defaultYear = currentDate.getFullYear();
+    const defaultCategory = 0;
 
     // Store raw API items, loading state, and error
     const [items, setItems] = useState<Transaction[]>([]);
@@ -33,6 +37,7 @@ export default function TransactionsPage() {
     // Filtration related
     const [currentMonth, setCurrentMonth] = useState<number>(defaultMonth);
     const [currentYear, setCurrentYear] = useState<number>(defaultYear);
+    const [currentCategory, setCurrentCategory] = useState<number>(defaultCategory);
 
     // Always work with a plain Transaction[] in the UI
     const normalized = useMemo((): Transaction[] => normalizeList(items), [items]);
@@ -50,8 +55,10 @@ export default function TransactionsPage() {
             const payload: TransactionGetPayload = {
                 account_id: 1,
                 year: currentYear,
-                month: currentMonth
+                month: currentMonth,
+                category_id: currentCategory
             };
+
             const data = await transactionsApi.listByAccount(payload);
             let mappedTransactions: Transaction[] = data.data.transactions.map(t => {
                 let transactionDate = new Date(`${t.transaction_date}T00:00:00`);
@@ -70,7 +77,7 @@ export default function TransactionsPage() {
     useEffect(() => {
         load();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [accountId, currentMonth, currentYear]);
+    }, [accountId, currentMonth, currentYear, currentCategory]);
 
     function openTransactionPopup() {
         setIsTransactionPopupOpen(true);
@@ -106,7 +113,7 @@ export default function TransactionsPage() {
         }
     }
 
-    function filterByMonthAndYear(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    function filterTransactions(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const { name, value } = e.target;
         if (name === "month") {
             setCurrentMonth(Number(value));
@@ -114,11 +121,15 @@ export default function TransactionsPage() {
         if (name === "year") {
             setCurrentYear(Number(value));
         }
+        if (name === "category" && value !== 0) {
+            setCurrentCategory(Number(value));
+        }
     }
 
     function resetFilters(): void {
         setCurrentMonth(defaultMonth);
         setCurrentYear(defaultYear);
+        setCurrentCategory(defaultYear);
         load();
     }
 
@@ -156,25 +167,45 @@ export default function TransactionsPage() {
             <div className="bg-white border rounded-xl p-3 mb-2">
                 <h2 className="font-semibold ">Filter Transactions</h2>
 
-                <div className="filters-wrapepr grid grid-cols-1 md:grid-cols-4 gap-3">
-                    <div className="md:col-span-2 my-2">
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Filter by Year and Month</label>
+                <div className="filters-wrapepr grid grid-cols-2 md:grid-cols-4 gap-3 my-3">
+                    <div className="md:col-span-1">
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">Filter by Year and
+                            Month</label>
 
                         <div className="flex gap-1">
-                            <select name="year"
-                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
-                                    onChange={filterByMonthAndYear}>
+                            <select name="year" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white" onChange={filterTransactions}>
                                 <option value="2026" selected>2026</option>
                             </select>
 
-                            <select name="month"
-                                    className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white"
-                                    onChange={filterByMonthAndYear}>
+                            <select name="month" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white" onChange={filterTransactions}>
                                 <option value="">Select Month</option>
+                                <option value="01">January</option>
+                                <option value="02">February</option>
                                 <option value="03">March</option>
                                 <option value="04">April</option>
                                 <option value="05">May</option>
                                 <option value="06">June</option>
+                                <option value="07">July</option>
+                                <option value="08">August</option>
+                                <option value="09">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="md:col-span-1">
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">Filter by Category</label>
+
+                        <div className="flex gap-1">
+                            <select name="category" className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white" onChange={filterTransactions}>
+                                <option value="">Select Category</option>
+                                {categories.map((category) => (
+                                    <option key={category.id} value={category.id}>
+                                        {category.title}
+                                    </option>
+                                ))}
                             </select>
                         </div>
                     </div>
@@ -206,7 +237,7 @@ export default function TransactionsPage() {
                     <div className="p-4 text-sm text-slate-600">No Transactions yet.</div>
                 ) : (
                     <div className="overflow-x-auto">
-                        <div className="mobile-lists">
+                    <div className="mobile-lists">
                             {normalized.map((t, i) => (
                                 <TransactionCard key={t.id} transaction={t} onEdit={() => editTransaction(t)} onDelete={() => deleteTransaction(t)} />
                             ))}
